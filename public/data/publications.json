@@ -14,6 +14,19 @@
       "thumbnail": null
     },
     {
+      "type": "research",
+      "title": "Backup Cluster Manager",
+      "publisher": "AMOS Project FAU",
+      "publisherShort": "AMOS",
+      "date": "2026-02-11",
+      "year": 2026,
+      "description": "Creating an MVP for our industry partner which implements an alternative approach for managing distributed nodes. It offers an UI for editing and overview data from nodes as well as users and their permissions. The backend simulates backup nodes and how nodes will interact with each other. Frontend communicates with the backend to get/edit/delete data such as users, permissions as well as backups & cluster information.",
+      "url": "https://oss.cs.fau.de/2026/02/11/results-of-the-backup-cluster-manager-project-video-and-report-amos-winter-2025-26/",
+      "readingTimeMinutes": 3,
+      "tags": ["Angular","TypeScript", "SpringBoot", "PostgreSQL", "Prometheus"],
+      "thumbnail":null
+    },
+    {
       "type": "blog",
       "title": "A Guide to Batch Video Editing & Server Automation with FFmpeg",
       "publisher": "IMG.LY Engineering",
