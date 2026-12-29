@@ -9,6 +9,7 @@ const links = [
 ---
 
 <nav aria-label="Main">
+  <span class="lens" aria-hidden="true"></span>
   <a class="home" href="#top" aria-label="Home" title="Home">
     <svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
       <clipPath id="birdhouse-hole"><circle cx="20" cy="24" r="8.5"></circle></clipPath>
@@ -44,12 +45,39 @@ const links = [
     translate: -50%;
     display: flex;
     padding: 5px;
-    border: 2px solid var(--text);
     border-radius: 999px;
-    background: var(--plain);
+    /* Frosted glass: the section behind shows through as soft colour, with light caught on the rim. */
+    background: linear-gradient(light-dark(#ffffffb3, #1c2450a6), light-dark(#ffffff80, #0b1026b3));
+    -webkit-backdrop-filter: blur(18px) saturate(1.9);
+    backdrop-filter: blur(18px) saturate(1.9);
+    box-shadow:
+      inset 0 0 0 1px light-dark(#ffffff99, #ffffff2e),
+      inset 0 1.5px 1px light-dark(#fff, #ffffff80),
+      inset 0 -8px 12px -8px light-dark(#ffffffcc, #ffffff33),
+      0 0 0 1px light-dark(#0d14331f, #00000066),
+      0 12px 32px -6px #0d143366;
     color: var(--text);
   }
+  /* The highlight behind the current link. The script sets --x and --w. */
+  .lens {
+    position: absolute;
+    top: 5px;
+    bottom: 5px;
+    left: 0;
+    width: var(--w, 0);
+    border-radius: 999px;
+    background: var(--text);
+    box-shadow: 0 4px 12px -2px #0d143380;
+    translate: var(--x, 0);
+    opacity: 0;
+    transition: translate 0.5s cubic-bezier(0.3, 1.35, 0.5, 1), width 0.5s cubic-bezier(0.3, 1.35, 0.5, 1), opacity 0.2s;
+  }
+  nav:has(a[aria-current]) .lens { opacity: 1; }
+  @media (prefers-reduced-transparency: reduce) {
+    nav { background: var(--plain); }
+  }
   a {
+    position: relative;
     display: flex;
     align-items: center;
     min-height: 44px;
@@ -60,8 +88,10 @@ const links = [
     text-decoration: none;
     transition: background-color 0.2s, color 0.2s;
   }
-  a:hover, .theme:hover { background: var(--lemon); color: var(--ink); }
-  a[aria-current] { background: var(--text); color: var(--plain); }
+  @media (hover: hover) {
+    a:not([aria-current]):hover, .theme:hover { background: var(--lemon); color: var(--ink); }
+  }
+  a[aria-current] { color: var(--plain); }
   .home { flex: none; justify-content: center; width: 48px; padding: 0; }
   .guest { transform: translateY(18px); transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); }
   .home:hover .guest, .home:focus-visible .guest, .home[aria-current] .guest { transform: none; }
@@ -109,7 +139,15 @@ const links = [
   system.addEventListener("change", showTheme);
   showTheme();
 
-  const links = [...document.querySelectorAll<HTMLAnchorElement>('nav[aria-label="Main"] a')];
+  const nav = document.querySelector<HTMLElement>('nav[aria-label="Main"]')!;
+  const links = [...nav.querySelectorAll<HTMLAnchorElement>("a")];
+  const moveLens = () => {
+    const current = links.find((link) => link.hasAttribute("aria-current"));
+    if (!current) return;
+    nav.style.setProperty("--x", `${current.offsetLeft}px`);
+    nav.style.setProperty("--w", `${current.offsetWidth}px`);
+  };
+  new ResizeObserver(moveLens).observe(nav);
   const observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
@@ -117,6 +155,7 @@ const links = [
         if (entry.isIntersecting) link?.setAttribute("aria-current", "true");
         else link?.removeAttribute("aria-current");
       }
+      moveLens();
     },
     { rootMargin: "-50% 0px -50% 0px" },
   );
