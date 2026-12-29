@@ -56,25 +56,24 @@ const { project, color } = Astro.props;
   .tools { max-width: 38rem; margin-top: 1.25rem; font-weight: 700; font-size: 0.95rem; }
   .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 1.5rem; }
 
-  /* Panels slide over each other when a whole one fits on the screen */
+  /* Panels slide over each other. One taller than the screen locks only once its end is in view.
+     --h is its height, set by the script below; without it the panels simply scroll. */
+  article { position: sticky; top: min(0px, 100svh - var(--h)); }
   @media (min-width: 1000px) and (min-height: 760px) {
-    article { position: sticky; top: var(--stick, 0px); min-height: 100vh; }
+    article { min-height: 100vh; }
   }
   @media (max-width: 999px) {
-    article { grid-template-columns: minmax(0, 1fr); padding-bottom: 72px; }
+    article { grid-template-columns: minmax(0, 1fr); border-radius: 36px 36px 0 0; }
     .demo { max-width: 540px; }
   }
 </style>
 
 <script>
-  // A panel taller than the window locks only once its end is in view, so nothing in it is cut off.
-  const panels = [...document.querySelectorAll<HTMLElement>(".stack > article")];
-  const setStick = () => {
-    for (const panel of panels) {
-      panel.style.setProperty("--stick", `${Math.min(0, window.innerHeight - panel.offsetHeight)}px`);
+  const sizes = new ResizeObserver((entries) => {
+    for (const { target } of entries) {
+      const panel = target as HTMLElement;
+      panel.style.setProperty("--h", `${panel.offsetHeight}px`);
     }
-  };
-  const sizes = new ResizeObserver(setStick);
-  panels.forEach((panel) => sizes.observe(panel));
-  window.addEventListener("resize", setStick);
+  });
+  document.querySelectorAll(".stack > article").forEach((panel) => sizes.observe(panel));
 </script>

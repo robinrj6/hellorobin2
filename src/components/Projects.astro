@@ -49,7 +49,7 @@ import { featured, projects, categoryLabels } from "../data/projects";
 <style>
   .title { padding-block: clamp(40px, 6vw, 90px) clamp(32px, 4vw, 60px); }
   .stack { background: linear-gradient(var(--plain) 50%, var(--pink-bg) 50%); }
-  .more { --head: var(--fg); padding-block: clamp(64px, 7vw, 110px); position: relative; }
+  .more { --head: var(--fg); padding-block: clamp(64px, 7vw, 110px); position: relative; margin-top: -48px; border-radius: 48px 48px 0 0; }
   .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 2rem; }
   .filters button { min-height: 44px; padding: 0 1.1rem; border: 2px solid var(--fg); border-radius: 999px; background: none; font-weight: 700; }
   .filters button:hover { background: var(--lemon); color: var(--ink); }
@@ -89,6 +89,7 @@ import { featured, projects, categoryLabels } from "../data/projects";
   .tools { margin-top: 1rem; font-weight: 700; font-size: 0.95rem; }
   .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 1.5rem; }
 
+  @media (max-width: 999px) { .more { margin-top: -36px; border-radius: 36px 36px 0 0; } }
   @media (max-width: 760px) {
     summary { grid-template-columns: minmax(0, 1fr) 34px; gap: 0.25rem 1rem; }
     .kind { grid-row: 2; font-size: 0.95rem; }
