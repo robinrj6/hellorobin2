@@ -24,14 +24,14 @@ const nodes = Array.from({ length: 6 }, (_, i) => {
   .cluster { max-width: min(100%, 60vh); }
   .ring { position: relative; aspect-ratio: 1; }
   svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-  line { stroke: var(--ink); stroke-width: 1.2; stroke-dasharray: 3 2; animation: flow 1s linear infinite; }
+  line { stroke: var(--fg); stroke-width: 1.2; stroke-dasharray: 3 2; animation: flow 1s linear infinite; }
   line.off { opacity: 0.25; animation: none; }
   @keyframes flow { to { stroke-dashoffset: -5; } }
   .hub, button { position: absolute; translate: -50% -50%; display: grid; place-items: center; border-radius: 50%; aspect-ratio: 1; font-family: var(--display); font-weight: 900; }
-  .hub { left: 50%; top: 50%; width: 28%; background: var(--ink); color: var(--white); font-size: clamp(0.8rem, 1.4vw, 1.15rem); }
-  button { width: 21%; border: 0; background: var(--red); color: var(--ink); font-size: clamp(1.8rem, 3.4vw, 3rem); transition: transform 0.2s, background-color 0.2s; }
+  .hub { left: 50%; top: 50%; width: 28%; background: var(--fg); color: var(--bg); font-size: clamp(0.8rem, 1.4vw, 1.15rem); }
+  button { width: 21%; border: 0; background: var(--orange); color: var(--ink); font-size: clamp(1.8rem, 3.4vw, 3rem); transition: transform 0.2s, background-color 0.2s; }
   button:hover { transform: scale(1.1); }
-  button[aria-pressed="false"] { background: none; box-shadow: inset 0 0 0 4px var(--ink); transform: scale(0.8); }
+  button[aria-pressed="false"] { background: none; box-shadow: inset 0 0 0 4px var(--fg); transform: scale(0.8); }
   .hint { margin-top: 0.75rem; font: 800 1.4rem/1.2 var(--display); }
   .note { font-size: 0.95rem; }
 </style>

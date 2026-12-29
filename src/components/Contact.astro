@@ -16,14 +16,13 @@ import { email, github, linkedin } from "../data/site";
 </section>
 
 <style>
-  section { position: relative; min-height: 100svh; padding-bottom: 130px; background: var(--red); overflow: hidden; }
-  h2 { color: var(--white); }
+  section { position: relative; min-height: 100svh; padding-bottom: 130px; --bg: var(--teal-bg); --head: var(--teal-head); overflow: hidden; }
   .open { position: relative; z-index: 1; max-width: 28rem; text-wrap: balance; margin: 1.75rem 0; font-size: clamp(1.2rem, 1.9vw, 1.6rem); line-height: 1.35; }
   .email { position: relative; z-index: 1; font: 900 clamp(1.3rem, 4vw, 3.6rem) / 1.1 var(--display); letter-spacing: -0.03em; text-decoration-thickness: 0.09em; text-underline-offset: 0.16em; }
-  .email:hover { color: var(--white); }
+  .email:hover { text-decoration-thickness: 0.18em; }
   .actions { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 2rem; }
   .peek { position: absolute; right: -3vw; bottom: -9vw; width: min(46vw, 620px); rotate: -8deg; }
-  .peek::before { content: ""; position: absolute; left: -12%; top: -12%; width: 130%; aspect-ratio: 1; border-radius: 50%; background: var(--yellow); }
+  .peek::before { content: ""; position: absolute; left: -12%; top: -12%; width: 130%; aspect-ratio: 1; border-radius: 50%; background: var(--sun); }
   .peek :global(svg) { position: relative; }
   @media (max-width: 760px) {
     section { padding-bottom: 78vw; }

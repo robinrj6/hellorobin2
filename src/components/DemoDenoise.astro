@@ -20,8 +20,8 @@
     background: linear-gradient(currentColor, currentColor) center / 100% 6px no-repeat;
     cursor: grab;
   }
-  input::-webkit-slider-thumb { appearance: none; width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--yellow); }
-  input::-moz-range-thumb { width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--yellow); }
+  input::-webkit-slider-thumb { appearance: none; width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--lemon); }
+  input::-moz-range-thumb { width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--lemon); }
   output { display: inline-block; min-width: 2.2em; font-weight: 800; }
 </style>
 
@@ -39,7 +39,7 @@
 
   const picture = new Image();
   picture.onload = () => {
-    ctx.fillStyle = "#ffc915";
+    ctx.fillStyle = "#ffe14d";
     ctx.fillRect(0, 0, size, size);
     ctx.drawImage(picture, 8, 16, 160, 145);
     const clean = ctx.getImageData(0, 0, size, size).data;

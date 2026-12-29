@@ -39,7 +39,8 @@ import { github, linkedin } from "../data/site";
     --name: calc(88px + clamp(1.5rem, 3.4vw, 3.4rem) * 1.35);
     min-height: max(100svh, 20vw + 510px);
     padding: clamp(28px, 4vw, 56px) var(--gutter) 88px;
-    background: var(--red);
+    --bg: var(--teal-bg);
+    --head: var(--teal-head);
     overflow: hidden;
   }
   .intro { position: relative; z-index: 3; max-width: 34rem; }
@@ -67,7 +68,7 @@ import { github, linkedin } from "../data/site";
     width: calc(var(--bird) * 1.75);
     aspect-ratio: 1;
     border-radius: 50%;
-    background: var(--yellow);
+    background: var(--sun);
     translate: 50% 50%;
   }
   .perch {
@@ -95,13 +96,13 @@ import { github, linkedin } from "../data/site";
     max-width: 15rem;
     padding: 0.8rem 1.1rem;
     border-radius: 22px 22px 4px 22px;
-    background: var(--ink);
-    color: var(--white);
+    background: light-dark(var(--ink), var(--white));
+    color: light-dark(var(--white), var(--ink));
     font-weight: 700;
     line-height: 1.3;
   }
 
-  h1 { position: relative; z-index: 1; grid-area: 3 / 1 / 4 / -1; font-family: var(--display); font-weight: 900; line-height: 1; }
+  h1 { position: relative; z-index: 1; grid-area: 3 / 1 / 4 / -1; font-family: var(--display); font-weight: 900; line-height: 1; color: var(--head); }
   .word {
     display: flex;
     justify-content: space-between;
@@ -111,7 +112,7 @@ import { github, linkedin } from "../data/site";
     user-select: none;
   }
   .word span { font-stretch: var(--w, 100%); transition: font-stretch 0.25s ease-out; }
-  .rest { display: block; margin-top: 0.35em; color: var(--white); font-size: clamp(1.5rem, 3.4vw, 3.4rem); font-stretch: 130%; letter-spacing: -0.02em; }
+  .rest { display: block; margin-top: 0.35em; color: var(--fg); font-size: clamp(1.5rem, 3.4vw, 3.4rem); font-stretch: 130%; letter-spacing: -0.02em; }
 
   @media (max-width: 760px), (orientation: portrait) {
     header { --bird: min(62vw, 38svh); grid-template-columns: minmax(0, 1fr); padding-top: 32px; }

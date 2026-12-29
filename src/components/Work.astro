@@ -61,7 +61,7 @@ const format = (date: string) =>
 </section>
 
 <style>
-  section { background: var(--yellow); }
+  section { --bg: var(--lemon-bg); --head: var(--lemon-head); }
   .line { margin-top: clamp(40px, 5vw, 80px); }
   .when { min-height: 9.5rem; font-size: clamp(1.1rem, 2vw, 1.6rem); line-height: 1.35; }
   .when strong { display: block; margin-bottom: 0.4rem; font: 900 clamp(2rem, 5vw, 4.5rem) / 1 var(--display); letter-spacing: -0.03em; }
@@ -69,12 +69,12 @@ const format = (date: string) =>
   .track { position: relative; padding-top: 110px; }
   .marker { position: absolute; top: 0; width: 120px; translate: -56% 0; pointer-events: none; z-index: 2; }
   input { position: absolute; z-index: 3; top: 0; left: -10px; width: calc(100% + 20px); height: 100%; margin: 0; opacity: 0; cursor: grab; touch-action: pan-y; }
-  .track:has(input:focus-visible) { outline: 3px solid var(--ink); outline-offset: 6px; }
-  .lane { position: relative; height: 56px; border-top: 5px solid var(--ink); }
+  .track:has(input:focus-visible) { outline: 3px solid var(--fg); outline-offset: 6px; }
+  .lane { position: relative; height: 56px; border-top: 5px solid var(--fg); }
   .lane.study { border-top-width: 0; margin-top: 6px; }
-  .lane span { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; padding: 0 clamp(5px, 1.2vw, 20px); overflow: hidden; white-space: nowrap; background: #1b0f2e24; font: 800 clamp(0.72rem, 1.6vw, 1.3rem) / 1 var(--display); transition: background-color 0.2s, color 0.2s; }
-  .work .on { background: var(--red); }
-  .study .on { background: var(--blue); color: var(--white); }
+  .lane span { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; padding: 0 clamp(5px, 1.2vw, 20px); overflow: hidden; white-space: nowrap; background: color-mix(in srgb, var(--fg) 16%, transparent); font: 800 clamp(0.72rem, 1.6vw, 1.3rem) / 1 var(--display); transition: background-color 0.2s, color 0.2s; }
+  .work .on { background: var(--orange); color: var(--ink); }
+  .study .on { background: var(--indigo); color: var(--white); }
   .ends { display: flex; justify-content: space-between; margin-top: 0.6rem; font-weight: 700; font-size: 0.95rem; }
 
   article { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1.5rem clamp(32px, 6vw, 100px); margin-top: clamp(56px, 8vw, 120px); }

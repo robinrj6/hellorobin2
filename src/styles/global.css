@@ -1,10 +1,33 @@
 :root {
-  --red: #ff4a1c;
-  --yellow: #ffc915;
-  --blue: #2b3cff;
-  --pink: #ff9fdc;
-  --ink: #1b0f2e;
+  color-scheme: light dark;
+
+  /* Fixed colours. Text on teal, lemon, pink and orange is always ink. */
+  --teal: #1fd6c6;
+  --lemon: #ffe14d;
+  --pink: #ff8cc6;
+  --orange: #ff6a2b;
+  --indigo: #3a22f2;
+  --ink: #0d1433;
   --white: #fff;
+
+  /* Section grounds and their headings: full colour by day, deep tints with glowing headings by night. */
+  --plain: light-dark(#fff, #0b1026);
+  --teal-bg: light-dark(var(--teal), #04302f);
+  --lemon-bg: light-dark(var(--lemon), #2e2503);
+  --pink-bg: light-dark(var(--pink), #3a0c29);
+  --indigo-bg: light-dark(var(--indigo), #1a1170);
+  --text: light-dark(var(--ink), #f3f4ff);
+  --plain-head: light-dark(var(--indigo), var(--teal));
+  --teal-head: light-dark(var(--ink), var(--teal));
+  --lemon-head: light-dark(var(--ink), var(--lemon));
+  --pink-head: light-dark(var(--ink), var(--pink));
+  --indigo-head: light-dark(var(--white), #b3a8ff);
+  --sun: light-dark(var(--lemon), var(--indigo));
+
+  /* The robin: brighter at night so it stands out */
+  --body: light-dark(#26306b, #9aa6ff);
+  --legs: light-dark(var(--ink), var(--lemon));
+
   --gutter: max(5vw, 18px);
   --display: "Anybody Variable", "Arial Black", sans-serif;
 }
@@ -15,8 +38,8 @@ html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
-  background: var(--ink);
-  color: var(--ink);
+  background: var(--plain);
+  color: var(--text);
   font: 500 1.0625rem/1.55 "Figtree Variable", system-ui, sans-serif;
   overflow-x: clip;
 }
@@ -34,6 +57,19 @@ h2, h3 {
   text-wrap: balance;
 }
 
+/* The visitor's own choice wins over the system setting */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+/* Every section sets --bg, --fg and --head. Buttons and lines follow. */
+section, header {
+  --bg: var(--plain);
+  --fg: var(--text);
+  --head: var(--plain-head);
+}
+section, header { background: var(--bg); color: var(--fg); }
+h2, h3 { color: var(--head); }
+
 /* Main section headings */
 h2 { font-size: clamp(3.1rem, 11.5vw, 11rem); font-stretch: 118%; letter-spacing: -0.035em; line-height: 0.86; }
 
@@ -48,8 +84,8 @@ section { padding: clamp(80px, 10vw, 160px) var(--gutter); }
   padding: 0 1.5rem;
   border: 0;
   border-radius: 999px;
-  background: var(--ink);
-  color: var(--white);
+  background: var(--fg);
+  color: var(--bg);
   font-weight: 700;
   text-decoration: none;
   transition: transform 0.2s, background-color 0.2s, color 0.2s;
@@ -64,7 +100,7 @@ section { padding: clamp(80px, 10vw, 160px) var(--gutter); }
   clip-path: inset(50%);
   white-space: nowrap;
 }
-.skip:focus { position: fixed; z-index: 100; top: 12px; left: 12px; padding: 12px 18px; background: var(--white); }
+.skip:focus { position: fixed; z-index: 100; top: 12px; left: 12px; padding: 12px 18px; background: var(--white); color: var(--ink); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

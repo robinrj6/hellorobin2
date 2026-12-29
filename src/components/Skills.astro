@@ -29,21 +29,20 @@ const filters = [["all", "All"], ["recent", "Newest"], ...Object.entries(groupLa
 </section>
 
 <style>
-  section { background: var(--ink); color: var(--white); padding-bottom: clamp(56px, 7vw, 110px); }
-  h2 { color: var(--yellow); }
+  section { padding-bottom: clamp(56px, 7vw, 110px); }
   .how { margin: 1.5rem 0 1.75rem; font-size: 1.25rem; }
 
   .filters { display: flex; flex-wrap: wrap; gap: 8px; }
   .filters button {
     min-height: 44px;
     padding: 0 1.1rem;
-    border: 2px solid var(--white);
+    border: 2px solid var(--fg);
     border-radius: 999px;
     background: none;
     font-weight: 700;
   }
-  .filters button:hover { background: #ffffff2e; }
-  .filters button[aria-pressed="true"] { background: var(--white); color: var(--ink); }
+  .filters button:hover { background: color-mix(in srgb, var(--fg) 16%, transparent); }
+  .filters button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
   .tidy { margin-left: auto; }
 
   .pile { position: relative; margin-top: 1.5rem; }
@@ -59,15 +58,15 @@ const filters = [["all", "All"], ["recent", "Newest"], ...Object.entries(groupLa
     font: 800 clamp(1rem, 1.6vw, 1.45rem) / 1.2 var(--display);
     white-space: nowrap;
   }
-  li button:hover, li button[aria-pressed="true"] { box-shadow: 0 0 0 4px var(--ink), 0 0 0 8px var(--white); }
-  li[data-group="ai"] { --c: var(--red); }
+  li button:hover, li button[aria-pressed="true"] { box-shadow: 0 0 0 4px var(--bg), 0 0 0 8px var(--fg); }
+  li[data-group="ai"] { --c: var(--orange); }
   li[data-group="frontend"] { --c: var(--pink); }
-  li[data-group="backend"] { --c: var(--yellow); }
-  li[data-group="cloud"] { --c: var(--blue); --t: var(--white); }
-  li[data-group="mobile"] { --c: var(--white); }
+  li[data-group="backend"] { --c: var(--lemon); }
+  li[data-group="cloud"] { --c: var(--teal); }
+  li[data-group="mobile"] { --c: light-dark(var(--indigo), #b3a8ff); --t: var(--plain); }
 
   /* Set by the script once the physics is running */
-  .pile.loose { border-bottom: 6px solid var(--white); clip-path: inset(0 -14px); }
+  .pile.loose { border-bottom: 6px solid var(--fg); clip-path: inset(0 -14px); }
   .pile.loose ul { display: block; }
   .pile.loose li { position: absolute; top: 0; left: 0; will-change: transform; }
   .pile.loose li button { cursor: grab; user-select: none; -webkit-user-select: none; touch-action: pan-y; }

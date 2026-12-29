@@ -3,7 +3,7 @@ import type { Project } from "../data/projects";
 
 interface Props {
   project: Project;
-  color: "blue" | "yellow" | "pink";
+  color: "indigo" | "lemon" | "pink";
 }
 const { project, color } = Astro.props;
 ---
@@ -31,7 +31,7 @@ const { project, color } = Astro.props;
 
 <style>
   article {
-    --fg: var(--ink);
+    --fg: var(--text);
     display: grid;
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
     gap: clamp(32px, 6vw, 100px);
@@ -41,9 +41,9 @@ const { project, color } = Astro.props;
     background: var(--bg);
     color: var(--fg);
   }
-  .blue { --bg: var(--blue); --fg: var(--white); }
-  .yellow { --bg: var(--yellow); }
-  .pink { --bg: var(--pink); }
+  .indigo { --bg: var(--indigo-bg); --fg: var(--white); --head: var(--indigo-head); }
+  .lemon { --bg: var(--lemon-bg); --head: var(--lemon-head); }
+  .pink { --bg: var(--pink-bg); --head: var(--pink-head); }
   h3 { font-size: clamp(2.3rem, 5vw, 5rem); letter-spacing: -0.03em; }
   .summary { max-width: 38rem; margin-top: 1.25rem; font-size: clamp(1.1rem, 1.5vw, 1.35rem); line-height: 1.45; }
   ul { max-width: 38rem; margin-top: 1rem; }
@@ -55,7 +55,6 @@ const { project, color } = Astro.props;
   dt { font-size: 0.95rem; line-height: 1.35; }
   .tools { max-width: 38rem; margin-top: 1.25rem; font-weight: 700; font-size: 0.95rem; }
   .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 1.5rem; }
-  .blue .button { background: var(--white); color: var(--ink); }
 
   /* Panels slide over each other when a whole one fits on the screen */
   @media (min-width: 1000px) and (min-height: 760px) {
