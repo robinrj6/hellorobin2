@@ -58,10 +58,23 @@ const { project, color } = Astro.props;
 
   /* Panels slide over each other when a whole one fits on the screen */
   @media (min-width: 1000px) and (min-height: 760px) {
-    article { position: sticky; top: 0; min-height: 100vh; }
+    article { position: sticky; top: var(--stick, 0px); min-height: 100vh; }
   }
   @media (max-width: 999px) {
     article { grid-template-columns: minmax(0, 1fr); padding-bottom: 72px; }
     .demo { max-width: 540px; }
   }
 </style>
+
+<script>
+  // A panel taller than the window locks only once its end is in view, so nothing in it is cut off.
+  const panels = [...document.querySelectorAll<HTMLElement>(".stack > article")];
+  const setStick = () => {
+    for (const panel of panels) {
+      panel.style.setProperty("--stick", `${Math.min(0, window.innerHeight - panel.offsetHeight)}px`);
+    }
+  };
+  const sizes = new ResizeObserver(setStick);
+  panels.forEach((panel) => sizes.observe(panel));
+  window.addEventListener("resize", setStick);
+</script>
