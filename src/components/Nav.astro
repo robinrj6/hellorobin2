@@ -78,7 +78,7 @@ const links = [
     }
     document
       .querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')
-      .forEach((meta) => (meta.content = isDark() ? "#04302f" : "#1fd6c6"));
+      .forEach((meta) => (meta.content = isDark() ? "#3a0c29" : "#ff8cc6"));
     showTheme();
   });
   system.addEventListener("change", showTheme);

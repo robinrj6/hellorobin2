@@ -1,8 +1,7 @@
 :root {
   color-scheme: light dark;
 
-  /* Fixed colours. Text on teal, lemon, pink and orange is always ink. */
-  --teal: #1fd6c6;
+  /* Fixed colours. Text on lemon, pink and orange is always ink. */
   --lemon: #ffe14d;
   --pink: #ff8cc6;
   --orange: #ff6a2b;
@@ -12,13 +11,13 @@
 
   /* Section grounds and their headings: full colour by day, deep tints with glowing headings by night. */
   --plain: light-dark(#fff, #0b1026);
-  --teal-bg: light-dark(var(--teal), #04302f);
-  --lemon-bg: light-dark(var(--lemon), #2e2503);
+  --orange-bg: light-dark(var(--orange), #45130a);
+  --lemon-bg: light-dark(var(--lemon), #3b2200);
   --pink-bg: light-dark(var(--pink), #3a0c29);
   --indigo-bg: light-dark(var(--indigo), #1a1170);
   --text: light-dark(var(--ink), #f3f4ff);
-  --plain-head: light-dark(var(--indigo), var(--teal));
-  --teal-head: light-dark(var(--ink), var(--teal));
+  --plain-head: light-dark(var(--indigo), var(--pink));
+  --orange-head: light-dark(var(--ink), var(--orange));
   --lemon-head: light-dark(var(--ink), var(--lemon));
   --pink-head: light-dark(var(--ink), var(--pink));
   --indigo-head: light-dark(var(--white), #b3a8ff);
@@ -26,7 +25,9 @@
 
   /* The robin: brighter at night so it stands out */
   --body: light-dark(#26306b, #9aa6ff);
-  --legs: light-dark(var(--ink), var(--lemon));
+  --wing: light-dark(#5468ff, var(--indigo));
+  --beak: light-dark(var(--ink), var(--lemon));
+  --legs: light-dark(var(--ink), var(--orange));
 
   --gutter: max(5vw, 18px);
   --display: "Anybody Variable", "Arial Black", sans-serif;
