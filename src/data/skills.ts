@@ -18,7 +18,7 @@ const byGroup: Record<SkillGroup, string[]> = {
     "NumPy", "Pandas", "Matplotlib", "LLM agents", "MCP servers", "Claude API", "Ollama", "ChromaDB", "Embeddings",
   ],
   frontend: ["TypeScript", "JavaScript", "React", "Next.js", "Angular", "SvelteKit", "Astro", "Tailwind CSS", "Vite", "Mapbox", "Webflow", "Figma"],
-  backend: ["Java", "Spring Boot", "Go", "Gin", "FastAPI", "Node.js", "C++", "Rust", "PostgreSQL", "MongoDB", "SQLite", "SQLAlchemy", "Prisma", "Pydantic"],
+  backend: ["Java", "Spring Boot", "Go", "Gin", "FastAPI", "Node.js", "C++", "Rust", "PostgreSQL", "MongoDB", "SQLite", "SQLAlchemy", "Prisma", "Pydantic", "RBAC"],
   cloud: ["Docker", "AWS", "Google Cloud", "Cloudflare", "GitHub Actions", "SLURM / HPC", "Linux", "Shell", "Prometheus", "Grafana", "k6", "Playwright", "Scrapy", "n8n", "FFmpeg", "Git"],
   mobile: ["Kotlin", "Android Studio", "Firebase"],
 };
@@ -26,7 +26,7 @@ const byGroup: Record<SkillGroup, string[]> = {
 /** Picked up in recent projects. */
 const recent = new Set([
   "LLM agents", "MCP servers", "Claude API", "ChromaDB", "Embeddings", "Diffusion models", "Anomaly detection", "Medical imaging",
-  "Pydantic", "Prisma", "Gin", "Vite", "SQLite", "GitHub Actions", "k6", "Playwright", "Scrapy",
+  "Pydantic", "RBAC", "Prisma", "Gin", "Vite", "SQLite", "GitHub Actions", "k6", "Playwright", "Scrapy",
 ]);
 
 /** Used in places that are not in the project or job lists. */

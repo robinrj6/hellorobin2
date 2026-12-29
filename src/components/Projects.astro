@@ -73,7 +73,7 @@ import { featured, projects, categoryLabels } from "../data/projects";
     list-style: none;
   }
   summary::-webkit-details-marker { display: none; }
-  h3 { font-size: clamp(1.6rem, 4.4vw, 4.2rem); letter-spacing: -0.03em; transition: font-stretch 0.25s; }
+  h3 { font-size: max(min(6.8vw, 1.6rem), min(4.4vw, 4.2rem)); letter-spacing: -0.03em; transition: font-stretch 0.25s; }
   summary:hover h3, details[open] h3 { font-stretch: 118%; }
   .kind { font-weight: 700; }
   .plus { position: relative; width: 34px; height: 34px; transition: rotate 0.25s; }
@@ -92,6 +92,7 @@ import { featured, projects, categoryLabels } from "../data/projects";
   @media (max-width: 760px) {
     summary { grid-template-columns: minmax(0, 1fr) 34px; gap: 0.25rem 1rem; }
     .kind { grid-row: 2; font-size: 0.95rem; }
+    summary:hover h3, details[open] h3 { font-stretch: 100%; }
     .body { grid-template-columns: minmax(0, 1fr); }
   }
 </style>

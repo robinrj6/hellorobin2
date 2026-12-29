@@ -84,14 +84,16 @@ export const projects: Project[] = [
   {
     name: "BusinessManager",
     summary:
-      "Collects bills from Gmail and a watched folder, reads out the payment details with a local language model, and matches them to bank statements.",
+      "Runs a company's bills and its team in one app. A local language model reads incoming bills and matches them to bank statements, while employee management covers roles, tasks and purchase requests.",
     points: [
-      "Checks IBANs and warns when a known supplier suddenly uses a different account.",
-      "Approved bills get a QR code that fills in the bank transfer.",
-      "The assistant can only look up what the signed-in user is allowed to see.",
+      "Role-based access control (RBAC): admins build custom roles, and new users start with no permissions.",
+      "Employees can ask for extra access for a day, a week or longer, and their supervisor decides.",
+      "Purchase requests go up the supervisor chain for approval.",
+      "Warns when a known supplier's bill suddenly names a different bank account.",
+      "The AI assistant can only look up what the signed-in user is allowed to see.",
       "Ships as an installable macOS release, built with GitHub Actions.",
     ],
-    tools: ["Python", "FastAPI", "React", "TypeScript", "Tailwind CSS", "Vite", "SQLite", "SQLAlchemy", "Ollama", "LLM agents", "GitHub Actions"],
+    tools: ["Python", "FastAPI", "React", "TypeScript", "Tailwind CSS", "Vite", "SQLite", "SQLAlchemy", "RBAC", "Ollama", "LLM agents", "GitHub Actions"],
     categories: ["fullstack", "ai", "automation"],
   },
   {
@@ -103,7 +105,7 @@ export const projects: Project[] = [
       "A Go MCP server lets the chat assistant query live map data.",
       "3D Mapbox view that places markers with buildings in mind.",
     ],
-    tools: ["Go", "Gin", "PostgreSQL", "Next.js", "React", "TypeScript", "Tailwind CSS", "Mapbox", "Ollama", "MCP servers"],
+    tools: ["Go", "Gin", "PostgreSQL", "Next.js", "React", "TypeScript", "Tailwind CSS", "Mapbox", "RBAC", "Ollama", "MCP servers"],
     categories: ["fullstack", "ai"],
   },
   {
