@@ -5,7 +5,7 @@ import { email, github, linkedin } from "../data/site";
 
 <section id="contact">
   <h2>Say hello</h2>
-  <p class="open">I'm looking for full-time work in full-stack or AI development.</p>
+  <p class="open">I build AI and full-stack products, and use AI to build them better and faster. Hiring for either, or for frontend? Let's talk.</p>
   <a class="email" href={`mailto:${email}`}>{email}</a>
   <div class="actions">
     <button class="button copy" type="button" data-email={email}>Copy email address</button>
@@ -17,7 +17,7 @@ import { email, github, linkedin } from "../data/site";
 
 <style>
   section { position: relative; min-height: 100svh; padding-bottom: 130px; --bg: var(--pink-bg); --head: var(--pink-head); overflow: hidden; }
-  .open { position: relative; z-index: 1; max-width: 28rem; text-wrap: balance; margin: 1.75rem 0; font-size: clamp(1.2rem, 1.9vw, 1.6rem); line-height: 1.35; }
+  .open { position: relative; z-index: 1; max-width: 34rem; text-wrap: balance; margin: 1.75rem 0; font-size: clamp(1.2rem, 1.9vw, 1.6rem); line-height: 1.35; }
   .email { position: relative; z-index: 1; font: 900 clamp(1.3rem, 4vw, 3.6rem) / 1.1 var(--display); letter-spacing: -0.03em; text-decoration-thickness: 0.09em; text-underline-offset: 0.16em; }
   .email:hover { text-decoration-thickness: 0.18em; }
   .actions { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 2rem; }
