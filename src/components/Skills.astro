@@ -6,7 +6,10 @@ const filters = [["all", "All"], ["recent", "Newest"], ...Object.entries(groupLa
 
 <section id="skills">
   <h2>Skills</h2>
-  <p class="how">Throw them around. Pick one to see where I used it.</p>
+  <p class="how">
+    <span class="mouse">Throw them around. Pick one to see where I used it.</span>
+    <span class="touch">Hold one, then throw it. Tap to see where I used it.</span>
+  </p>
 
   <div class="filters" role="group" aria-label="Show skills">
     {filters.map(([id, label]) => (
@@ -31,6 +34,12 @@ const filters = [["all", "All"], ["recent", "Newest"], ...Object.entries(groupLa
 <style>
   section { padding-bottom: clamp(56px, 7vw, 110px); }
   .how { margin: 1.5rem 0 1.75rem; font-size: 1.25rem; }
+
+  .touch { display: none; }
+  @media (hover: none) and (pointer: coarse) {
+    .mouse { display: none; }
+    .touch { display: inline; }
+  }
 
   .filters { display: flex; flex-wrap: wrap; gap: 8px; }
   .filters button {
@@ -69,7 +78,9 @@ const filters = [["all", "All"], ["recent", "Newest"], ...Object.entries(groupLa
   .pile.loose { border-bottom: 6px solid var(--fg); clip-path: inset(0 -14px); }
   .pile.loose ul { display: block; }
   .pile.loose li { position: absolute; top: 0; left: 0; will-change: transform; }
-  .pile.loose li button { cursor: grab; user-select: none; -webkit-user-select: none; touch-action: pan-y; }
+  .pile.loose li button { cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: pan-y; transition: scale 0.15s; }
+  .pile.loose li.held { z-index: 1; }
+  .pile.loose li.held button { scale: 1.15; cursor: grabbing; }
 
   .used { min-height: 5.2rem; margin-top: 1.5rem; font-size: clamp(1.1rem, 1.8vw, 1.5rem); line-height: 1.35; }
   .used strong { display: block; font: 900 clamp(1.5rem, 3vw, 2.5rem) / 1.15 var(--display); }
@@ -85,7 +96,7 @@ const filters = [["all", "All"], ["recent", "Newest"], ...Object.entries(groupLa
 </style>
 
 <script>
-  import { Bodies, Body, Composite, Engine } from "matter-js";
+  import { Bodies, Body, Composite, Engine, Sleeping } from "matter-js";
 
   const pile = document.querySelector<HTMLElement>(".pile")!;
   const items = [...pile.querySelectorAll<HTMLLIElement>("li")];
@@ -93,7 +104,8 @@ const filters = [["all", "All"], ["recent", "Newest"], ...Object.entries(groupLa
   const tidy = document.querySelector<HTMLButtonElement>(".tidy")!;
   const filterButtons = [...document.querySelectorAll<HTMLButtonElement>("[data-filter]")];
 
-  const engine = Engine.create({ enableSleeping: true });
+  // Extra iterations stop the tall pile on phones from squashing the skills at the bottom.
+  const engine = Engine.create({ enableSleeping: true, positionIterations: 16, velocityIterations: 10 });
   type Pill = { el: HTMLLIElement; body: Body; w: number; h: number };
   let pills: Pill[] = [];
   let held: { pill: Pill; id: number; dx: number; dy: number; x: number; y: number } | null = null;
@@ -125,9 +137,13 @@ const filters = [["all", "All"], ["recent", "Newest"], ...Object.entries(groupLa
       return;
     }
     if (held) {
-      const { body } = held.pill;
-      const toX = held.x + held.dx - body.position.x;
-      const toY = held.y + held.dy - body.position.y;
+      const { body, w, h } = held.pill;
+      Sleeping.set(body, false);
+      // Stay inside the pile, since a skill under a finger passes through the walls.
+      const x = Math.max(w / 2, Math.min(pile.clientWidth - w / 2, held.x + held.dx));
+      const y = Math.min(pile.clientHeight - h / 2, held.y + held.dy);
+      const toX = x - body.position.x;
+      const toY = y - body.position.y;
       Body.setVelocity(body, { x: Math.max(-40, Math.min(40, toX * 0.35)), y: Math.max(-40, Math.min(40, toY * 0.35)) });
     }
     // Fixed steps keep the speed the same on 60 Hz and 120 Hz screens.
@@ -163,7 +179,7 @@ const filters = [["all", "All"], ["recent", "Newest"], ...Object.entries(groupLa
   }
 
   function drop() {
-    held = null;
+    if (held) release(held.id);
     Composite.clear(engine.world, false);
     const { shown, width, height } = fit();
     const wall = { isStatic: true, friction: 0.6 };
@@ -219,22 +235,57 @@ const filters = [["all", "All"], ["recent", "Newest"], ...Object.entries(groupLa
     const box = pile.getBoundingClientRect();
     return { x: event.clientX - box.left, y: event.clientY - box.top };
   };
+  // A mouse grabs at once. A finger grabs after a short press or a sideways drag, so quick swipes still scroll.
+  let press: { pill: Pill; id: number; x: number; y: number; timer: number } | null = null;
+
+  function grab(pill: Pill, id: number, x: number, y: number, touch = false) {
+    dropPress();
+    held = { pill, id, x, y, dx: pill.body.position.x - x, dy: pill.body.position.y - y };
+    pill.el.classList.add("held");
+    pills.forEach((p) => Sleeping.set(p.body, false));
+    // Under a finger, a buried skill slides out past the others instead of jamming.
+    pill.body.isSensor = touch;
+  }
+  function dropPress() {
+    if (press) clearTimeout(press.timer);
+    press = null;
+  }
+  function release(id: number) {
+    if (press?.id === id) dropPress();
+    if (held?.id !== id) return;
+    held.pill.el.classList.remove("held");
+    held.pill.body.isSensor = false;
+    held = null;
+  }
+
   pile.addEventListener("pointerdown", (event) => {
     const li = (event.target as Element).closest("li");
     const pill = pills.find((p) => p.el === li);
-    if (!loose || !pill) return;
+    if (!loose || !pill || held) return;
     const { x, y } = point(event);
-    held = { pill, id: event.pointerId, x, y, dx: pill.body.position.x - x, dy: pill.body.position.y - y };
-    pills.forEach((p) => (p.body.isSleeping = false));
+    const id = event.pointerId;
+    if (event.pointerType !== "touch") return grab(pill, id, x, y);
+    dropPress();
+    const timer = window.setTimeout(() => {
+      grab(pill, id, x, y, true);
+      navigator.vibrate?.(12);
+    }, 160);
+    press = { pill, id, x, y, timer };
   });
   window.addEventListener("pointermove", (event) => {
-    if (held?.id === event.pointerId) Object.assign(held, point(event));
+    if (held?.id === event.pointerId) return void Object.assign(held, point(event));
+    if (press?.id !== event.pointerId) return;
+    const { x, y } = point(event);
+    const dx = Math.abs(x - press.x);
+    const dy = Math.abs(y - press.y);
+    if (dx > 8 && dx > dy) grab(press.pill, press.id, x, y, true);
+    else if (dy > 8) dropPress();
   });
-  for (const type of ["pointerup", "pointercancel"] as const) {
-    window.addEventListener(type, (event) => {
-      if (held?.id === event.pointerId) held = null;
-    });
-  }
+  window.addEventListener("pointerup", (event) => release(event.pointerId));
+  window.addEventListener("pointercancel", (event) => release(event.pointerId));
+  // While a skill is held, the page must not scroll under the finger.
+  pile.addEventListener("touchmove", (event) => held && event.cancelable && event.preventDefault(), { passive: false });
+  pile.addEventListener("contextmenu", (event) => held && event.preventDefault());
 
   let width = 0;
   new ResizeObserver(() => {
