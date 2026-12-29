@@ -16,7 +16,15 @@ const page = new URL(Astro.url.pathname, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#ff4a1c" />
+    <meta name="theme-color" content="#1fd6c6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#04302f" media="(prefers-color-scheme: dark)" />
+    <script is:inline>
+      // Runs before the first paint, so a saved choice never flashes the other theme.
+      try {
+        const saved = localStorage.getItem("theme");
+        if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
+      } catch {}
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={page} />
     <meta property="og:type" content="website" />

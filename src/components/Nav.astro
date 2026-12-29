@@ -10,6 +10,12 @@ const links = [
 
 <nav aria-label="Main">
   {links.map(([label, href]) => <a href={href}>{label}</a>)}
+  <button class="theme" type="button" aria-label="Dark theme" aria-pressed="false" title="Switch between light and dark">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.5"></circle>
+      <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"></path>
+    </svg>
+  </button>
 </nav>
 
 <style>
@@ -21,9 +27,10 @@ const links = [
     translate: -50%;
     display: flex;
     padding: 5px;
-    border: 2px solid var(--ink);
+    border: 2px solid var(--text);
     border-radius: 999px;
-    background: var(--white);
+    background: var(--plain);
+    color: var(--text);
   }
   a {
     display: flex;
@@ -36,11 +43,47 @@ const links = [
     text-decoration: none;
     transition: background-color 0.2s, color 0.2s;
   }
-  a:hover { background: var(--yellow); }
-  a[aria-current] { background: var(--ink); color: var(--white); }
+  a:hover, .theme:hover { background: var(--lemon); color: var(--ink); }
+  a[aria-current] { background: var(--text); color: var(--plain); }
+  .theme {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+  }
+  .theme svg { transition: rotate 0.35s; }
+  .theme[aria-pressed="true"] svg { rotate: 180deg; }
+  @media (max-width: 480px) {
+    a { padding: 0 6px; font-size: clamp(0.78rem, 3.5vw, 0.95rem); }
+  }
 </style>
 
 <script>
+  const root = document.documentElement;
+  const toggle = document.querySelector<HTMLButtonElement>(".theme")!;
+  const system = matchMedia("(prefers-color-scheme: dark)");
+  const isDark = () => (root.dataset.theme ? root.dataset.theme === "dark" : system.matches);
+  const showTheme = () => toggle.setAttribute("aria-pressed", String(isDark()));
+  toggle.addEventListener("click", () => {
+    root.dataset.theme = isDark() ? "light" : "dark";
+    try {
+      localStorage.setItem("theme", root.dataset.theme);
+    } catch {
+      // Storage can be blocked. The choice then lasts until the page is closed.
+    }
+    document
+      .querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')
+      .forEach((meta) => (meta.content = isDark() ? "#04302f" : "#1fd6c6"));
+    showTheme();
+  });
+  system.addEventListener("change", showTheme);
+  showTheme();
+
   const links = [...document.querySelectorAll<HTMLAnchorElement>('nav[aria-label="Main"] a')];
   const observer = new IntersectionObserver(
     (entries) => {
