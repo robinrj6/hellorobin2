@@ -123,7 +123,7 @@ export const projects: Project[] = [
     summary:
       "A GAN that creates synthetic chest X-rays, so pneumonia detectors can be trained when real scans are scarce. A team bachelor's project that became an IEEE Access paper.",
     points: ["Generated X-rays extend small medical datasets.", "Reached 91.4% recall and 87.71% precision on benchmark datasets."],
-    tools: ["Python", "GANs", "NumPy", "Matplotlib"],
+    tools: ["Python", "GANs", "Medical imaging", "NumPy", "Matplotlib"],
     categories: ["ai"],
     stats: [
       { value: "89.52%", label: "F1 score" },

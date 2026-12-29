@@ -51,6 +51,14 @@ export const studies = [
   },
 ];
 
+export const thesis = {
+  status: "Master's thesis, in progress",
+  title: "Finding anomalies in brain scans with diffusion models",
+  summary:
+    "I train a diffusion model on healthy brain scans only, so it learns what normal looks like. Given a test scan, whatever doesn't fit that picture points to a possible anomaly.",
+  tools: ["Python", "PyTorch", "Diffusion models", "Hugging Face", "Medical imaging", "Anomaly detection", "NumPy", "Scikit-learn", "Matplotlib", "SLURM / HPC"],
+};
+
 export const certificates = ["AWS Cloud Practitioner", "React Basics, Meta", "Computer Vision Basics"];
 export const languages = [
   { name: "English", level: "C1" },

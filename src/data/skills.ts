@@ -1,5 +1,5 @@
 import { allProjects } from "./projects";
-import { jobs } from "./career";
+import { jobs, thesis } from "./career";
 
 export type SkillGroup = "ai" | "frontend" | "backend" | "cloud" | "mobile";
 
@@ -14,7 +14,7 @@ export const groupLabels: Record<SkillGroup, string> = {
 /** Skills per group. Where each one was used is worked out from the projects and jobs. */
 const byGroup: Record<SkillGroup, string[]> = {
   ai: [
-    "Python", "PyTorch", "TensorFlow", "Diffusion models", "GANs", "Hugging Face", "OpenCV", "Scikit-learn",
+    "Python", "PyTorch", "TensorFlow", "Diffusion models", "GANs", "Anomaly detection", "Medical imaging", "Hugging Face", "OpenCV", "Scikit-learn",
     "NumPy", "Pandas", "Matplotlib", "LLM agents", "MCP servers", "Claude API", "Ollama", "ChromaDB", "Embeddings",
   ],
   frontend: ["TypeScript", "JavaScript", "React", "Next.js", "Angular", "SvelteKit", "Astro", "Tailwind CSS", "Vite", "Mapbox", "Webflow", "Figma"],
@@ -25,7 +25,7 @@ const byGroup: Record<SkillGroup, string[]> = {
 
 /** Picked up in recent projects. */
 const recent = new Set([
-  "LLM agents", "MCP servers", "Claude API", "ChromaDB", "Embeddings", "Diffusion models",
+  "LLM agents", "MCP servers", "Claude API", "ChromaDB", "Embeddings", "Diffusion models", "Anomaly detection", "Medical imaging",
   "Pydantic", "Prisma", "Gin", "Vite", "SQLite", "GitHub Actions", "k6", "Playwright", "Scrapy",
 ]);
 
@@ -44,6 +44,7 @@ export const skills = (Object.keys(byGroup) as SkillGroup[]).flatMap((group) =>
     usedIn: [
       ...allProjects.filter((p) => p.tools.includes(name)).map((p) => p.name),
       ...jobs.filter((j) => j.tools.includes(name)).map((j) => j.company),
+      ...(thesis.tools.includes(name) ? ["my master's thesis"] : []),
       ...(extra[name] ?? []),
     ],
   })),
