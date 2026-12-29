@@ -11,17 +11,14 @@
   },
   "dependencies": {
     "@astrojs/cloudflare": "^13.6.0",
-    "@astrojs/react": "^5.0.6",
-    "@lucide/astro": "^1.17.0",
-    "@types/react": "^19.2.7",
-    "@types/react-dom": "^19.2.3",
+    "@fontsource-variable/anybody": "^6.0.1",
+    "@fontsource-variable/figtree": "^6.0.0",
     "astro": "^6.4.0",
-    "react": "^19.2.3",
-    "react-activity-calendar": "^3.0.4",
-    "react-dom": "^19.2.3"
+    "matter-js": "^0.20.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.9",
+    "@types/matter-js": "^0.20.2",
     "typescript": "^6.0.3"
   }
 }

@@ -1,0 +1,60 @@
+---
+const nodes = Array.from({ length: 6 }, (_, i) => {
+  const angle = (i / 6) * Math.PI * 2 - Math.PI / 2;
+  return { x: 50 + Math.cos(angle) * 38, y: 50 + Math.sin(angle) * 38 };
+});
+---
+
+<div class="cluster">
+  <div class="ring">
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      {nodes.map((node) => <line x1="50" y1="50" x2={node.x} y2={node.y}></line>)}
+    </svg>
+    <span class="hub">Manager</span>
+    {nodes.map((node, i) => (
+      <button type="button" aria-pressed="true" aria-label={`Node ${i + 1}`} style={`left:${node.x}%;top:${node.y}%`}>2</button>
+    ))}
+  </div>
+  <p class="hint">Click a node to take it offline</p>
+  <p role="status">6 of 6 nodes online, holding 12 backups.</p>
+  <p class="note">A toy model, not the real software.</p>
+</div>
+
+<style>
+  .cluster { max-width: min(100%, 60vh); }
+  .ring { position: relative; aspect-ratio: 1; }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  line { stroke: var(--ink); stroke-width: 1.2; stroke-dasharray: 3 2; animation: flow 1s linear infinite; }
+  line.off { opacity: 0.25; animation: none; }
+  @keyframes flow { to { stroke-dashoffset: -5; } }
+  .hub, button { position: absolute; translate: -50% -50%; display: grid; place-items: center; border-radius: 50%; aspect-ratio: 1; font-family: var(--display); font-weight: 900; }
+  .hub { left: 50%; top: 50%; width: 28%; background: var(--ink); color: var(--white); font-size: clamp(0.8rem, 1.4vw, 1.15rem); }
+  button { width: 21%; border: 0; background: var(--red); color: var(--ink); font-size: clamp(1.8rem, 3.4vw, 3rem); transition: transform 0.2s, background-color 0.2s; }
+  button:hover { transform: scale(1.1); }
+  button[aria-pressed="false"] { background: none; box-shadow: inset 0 0 0 4px var(--ink); transform: scale(0.8); }
+  .hint { margin-top: 0.75rem; font: 800 1.4rem/1.2 var(--display); }
+  .note { font-size: 0.95rem; }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>(".cluster")!;
+  const buttons = [...root.querySelectorAll("button")];
+  const lines = [...root.querySelectorAll("line")];
+  const status = root.querySelector('[role="status"]')!;
+  buttons.forEach((button) =>
+    button.addEventListener("click", () => {
+      const wasOnline = button.getAttribute("aria-pressed") === "true";
+      button.setAttribute("aria-pressed", String(!wasOnline));
+      const online = buttons.filter((b) => b.getAttribute("aria-pressed") === "true");
+      buttons.forEach((b, i) => {
+        const at = online.indexOf(b);
+        lines[i].classList.toggle("off", at < 0);
+        // Share 12 backups between the nodes that are left.
+        b.textContent = at < 0 ? "" : String(Math.floor(12 / online.length) + (at < 12 % online.length ? 1 : 0));
+      });
+      status.textContent = online.length
+        ? `${online.length} of 6 nodes online, holding 12 backups.`
+        : "Everything is offline. Time to call the admin.";
+    }),
+  );
+</script>

@@ -1,0 +1,68 @@
+---
+import type { Project } from "../data/projects";
+
+interface Props {
+  project: Project;
+  color: "blue" | "yellow" | "pink";
+}
+const { project, color } = Astro.props;
+---
+
+<article class={color}>
+  <div class="text">
+    <h3>{project.name}</h3>
+    <p class="summary">{project.summary}</p>
+    <ul>{project.points.map((point) => <li>{point}</li>)}</ul>
+    <dl>
+      {project.stats?.map((stat) => (
+        <div>
+          <dt>{stat.label}</dt>
+          <dd>{stat.value}</dd>
+        </div>
+      ))}
+    </dl>
+    <p class="tools">{project.tools.join(", ")}</p>
+    {project.links && (
+      <p class="links">{project.links.map((link) => <a class="button" href={link.url}>{link.label}</a>)}</p>
+    )}
+  </div>
+  <div class="demo"><slot /></div>
+</article>
+
+<style>
+  article {
+    --fg: var(--ink);
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: clamp(32px, 6vw, 100px);
+    align-items: center;
+    padding: clamp(48px, 5vw, 80px) var(--gutter) 110px;
+    border-radius: 48px 48px 0 0;
+    background: var(--bg);
+    color: var(--fg);
+  }
+  .blue { --bg: var(--blue); --fg: var(--white); }
+  .yellow { --bg: var(--yellow); }
+  .pink { --bg: var(--pink); }
+  h3 { font-size: clamp(2.3rem, 5vw, 5rem); letter-spacing: -0.03em; }
+  .summary { max-width: 38rem; margin-top: 1.25rem; font-size: clamp(1.1rem, 1.5vw, 1.35rem); line-height: 1.45; }
+  ul { max-width: 38rem; margin-top: 1rem; }
+  li { padding-left: 1.4rem; margin-top: 0.4rem; position: relative; }
+  li::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 0.6em; height: 0.6em; border-radius: 50%; background: currentColor; }
+  dl { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; margin-top: 1.5rem; }
+  dl div { display: flex; flex-direction: column-reverse; justify-content: flex-end; max-width: 13rem; }
+  dd { font: 900 clamp(2.2rem, 4vw, 3.8rem) / 1 var(--display); letter-spacing: -0.03em; }
+  dt { font-size: 0.95rem; line-height: 1.35; }
+  .tools { max-width: 38rem; margin-top: 1.25rem; font-weight: 700; font-size: 0.95rem; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 1.5rem; }
+  .blue .button { background: var(--white); color: var(--ink); }
+
+  /* Panels slide over each other when a whole one fits on the screen */
+  @media (min-width: 1000px) and (min-height: 760px) {
+    article { position: sticky; top: 0; min-height: 100vh; }
+  }
+  @media (max-width: 999px) {
+    article { grid-template-columns: minmax(0, 1fr); padding-bottom: 72px; }
+    .demo { max-width: 540px; }
+  }
+</style>

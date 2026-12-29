@@ -1,0 +1,45 @@
+---
+import Bird from "./Bird.astro";
+import { email, github, linkedin } from "../data/site";
+---
+
+<section id="contact">
+  <h2>Say hello</h2>
+  <p class="open">I'm looking for full-time work in full-stack or AI development.</p>
+  <a class="email" href={`mailto:${email}`}>{email}</a>
+  <div class="actions">
+    <button class="button copy" type="button" data-email={email}>Copy email address</button>
+    <a class="button" href={linkedin}>LinkedIn</a>
+    <a class="button" href={github}>GitHub</a>
+  </div>
+  <div class="peek"><Bird /></div>
+</section>
+
+<style>
+  section { position: relative; min-height: 100svh; padding-bottom: 130px; background: var(--red); overflow: hidden; }
+  h2 { color: var(--white); }
+  .open { position: relative; z-index: 1; max-width: 28rem; text-wrap: balance; margin: 1.75rem 0; font-size: clamp(1.2rem, 1.9vw, 1.6rem); line-height: 1.35; }
+  .email { position: relative; z-index: 1; font: 900 clamp(1.3rem, 4vw, 3.6rem) / 1.1 var(--display); letter-spacing: -0.03em; text-decoration-thickness: 0.09em; text-underline-offset: 0.16em; }
+  .email:hover { color: var(--white); }
+  .actions { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 2rem; }
+  .peek { position: absolute; right: -3vw; bottom: -9vw; width: min(46vw, 620px); rotate: -8deg; }
+  .peek::before { content: ""; position: absolute; left: -12%; top: -12%; width: 130%; aspect-ratio: 1; border-radius: 50%; background: var(--yellow); }
+  .peek :global(svg) { position: relative; }
+  @media (max-width: 760px) {
+    section { padding-bottom: 78vw; }
+    .peek { width: 74vw; bottom: 12vw; right: -8vw; }
+  }
+</style>
+
+<script>
+  const copy = document.querySelector<HTMLButtonElement>(".copy")!;
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(copy.dataset.email!);
+      copy.textContent = "Copied";
+    } catch {
+      copy.textContent = "Couldn't copy, use the link above";
+    }
+    setTimeout(() => (copy.textContent = "Copy email address"), 2500);
+  });
+</script>
