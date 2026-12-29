@@ -21,7 +21,7 @@
   --lemon-head: light-dark(var(--ink), var(--lemon));
   --pink-head: light-dark(var(--ink), var(--pink));
   --indigo-head: light-dark(var(--white), #b3a8ff);
-  --sun: light-dark(var(--lemon), var(--indigo));
+  --sun: light-dark(var(--lemon), #118AB2);
 
   /* The robin: brighter at night so it stands out */
   --body: light-dark(#26306b, #9aa6ff);
