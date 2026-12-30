@@ -9,6 +9,7 @@ import { github, linkedin } from "../data/site";
     <p>AI and full-stack engineer in Erlangen, Germany. Open to full-time work.</p>
     <div class="actions">
       <a class="button" href="#projects">See projects</a>
+      <a class="text" href="#resume">Resume</a>
       <a class="text" href={github}>GitHub</a>
       <a class="text" href={linkedin}>LinkedIn</a>
     </div>
@@ -116,7 +117,7 @@ import { github, linkedin } from "../data/site";
   .rest { display: block; margin-top: 0.35em; color: var(--fg); font-size: clamp(1.5rem, 3.4vw, 3.4rem); font-stretch: 130%; letter-spacing: -0.02em; }
 
   @media (max-width: 760px), (orientation: portrait) {
-    header { --bird: min(62vw, 38svh); min-height: max(100svh, 340px + var(--bird) * 0.95 + 20vw + var(--name)); grid-template-columns: minmax(0, 1fr); padding-top: 32px; }
+    header { --bird: min(62vw, 38svh); min-height: max(100svh, 390px + var(--bird) * 0.95 + 20vw + var(--name)); grid-template-columns: minmax(0, 1fr); padding-top: 32px; }
     .bubble { right: 58%; top: -22%; max-width: 12rem; }
   }
 </style>
