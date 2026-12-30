@@ -64,17 +64,17 @@ export const featured = {
   apply: {
     name: "Apply",
     summary:
-      "Job boards are noisy. Apply collects postings from public job APIs, ranks them against my profile, and has a language model judge only the closest matches.",
+      "My own job search assistant. It gathers job ads from many websites, compares them with my experience, and shows me which ones are worth applying to.",
     points: [
-      "Local embeddings in ChromaDB rank every posting by similarity to the profile.",
-      "Claude or a local Ollama model returns a validated verdict: matches, gaps and seniority.",
-      "A FastAPI dashboard to review results and track applications.",
+      "Sorts every job ad by how well it fits my skills and experience.",
+      "AI reads the best ones and explains what fits, what's missing and how senior the role is.",
+      "One page shows the results and keeps track of where I've applied.",
     ],
     tools: ["Python", "FastAPI", "LLM agents", "Claude API", "Ollama", "ChromaDB", "Embeddings", "Pydantic", "SQLite"],
     categories: ["ai", "automation"],
     stats: [
-      { value: "9", label: "job sources in one list" },
-      { value: "2", label: "stages, so the slow model reads only the shortlist" },
+      { value: "9", label: "job sources searched in one go" },
+      { value: "2", label: "steps: a quick sort of every ad, then a careful read of the best" },
     ],
   },
 } satisfies Record<string, Project>;

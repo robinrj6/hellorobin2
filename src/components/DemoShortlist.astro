@@ -8,9 +8,9 @@ const ranks = scores.map((score, i) => scores.filter((s, j) => s > score || (s =
   <div class="bars" aria-hidden="true">
     {scores.map((score, i) => <i data-rank={ranks[i]} class:list={{ on: ranks[i] < 6 }} style={`height:${score}%`}></i>)}
   </div>
-  <label for="shortlist-size">Send the best <output for="shortlist-size">6</output> of 36 to the judge</label>
+  <label for="shortlist-size">Let AI read the best <output for="shortlist-size">6</output> of 36 jobs</label>
   <input id="shortlist-size" type="range" min="1" max="36" value="6" />
-  <p>Each bar is a job posting. Taller means closer to the profile. Sample data.</p>
+  <p>Each bar is a job ad. The taller it is, the better it fits me. Drag to choose how many the AI reads closely. Sample data.</p>
 </div>
 
 <style>
