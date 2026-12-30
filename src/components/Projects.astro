@@ -37,7 +37,7 @@ import { featured, projects, categoryLabels } from "../data/projects";
             )}
             <p class="tools">{project.tools.join(", ")}</p>
             {project.links && (
-              <p class="links">{project.links.map((link) => <a class="button" href={link.url}>{link.label}</a>)}</p>
+              <p class="links">{project.links.map((link) => <a class="button" href={link.url} aria-label={`${link.label}: ${project.name}`}>{link.label}</a>)}</p>
             )}
           </div>
         </div>
