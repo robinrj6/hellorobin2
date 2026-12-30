@@ -1,41 +1,24 @@
 ---
-import Navbar from "../components/Navbar.astro";
-import Skills from "../components/Skills.astro";
-import Welcome from "../components/Welcome.astro";
-import Blogs from "../components/Blogs.astro"
-import ContainerCenter from "../layouts/ContainerCenter.astro";
 import Layout from "../layouts/Layout.astro";
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Nav from "../components/Nav.astro";
+import Hero from "../components/Hero.astro";
+import Skills from "../components/Skills.astro";
+import Projects from "../components/Projects.astro";
+import Work from "../components/Work.astro";
+import Studies from "../components/Studies.astro";
+import Writing from "../components/Writing.astro";
+import Contact from "../components/Contact.astro";
 ---
 
 <Layout>
-  <Navbar />
-  <ContainerCenter>
-    <Welcome />
-    <hr class="divider" />
-  </ContainerCenter>
-  <ContainerCenter>
+  <Hero />
+  <Nav />
+  <main id="main">
     <Skills />
-  </ContainerCenter>
-  <hr class="divider" />
-  <ContainerCenter>
-    
-    <Blogs/>
-  </ContainerCenter>
+    <Projects />
+    <Work />
+    <Studies />
+    <Writing />
+    <Contact />
+  </main>
 </Layout>
-
-<style>
-  :global(body) {
-    margin: 0;
-    padding: 0;
-    background-color: #340000;
-  }
-  .divider {
-    border: none;
-    border-top: 0.5px solid rgba(255, 255, 255, 0.08);
-    margin: 0 auto;
-    width: 80%;
-  }
-</style>

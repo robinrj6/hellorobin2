@@ -1,0 +1,90 @@
+---
+import { thesis } from "../data/career";
+
+// The folded edge of the brain: bumps spaced around an ellipse.
+const folds = Array.from({ length: 26 }, (_, i) => {
+  const angle = (i / 26) * Math.PI * 2;
+  return { x: 150 + Math.cos(angle) * 90, y: 170 + Math.sin(angle) * 114 };
+});
+const views = [
+  ["scan", "Test scan"],
+  ["healthy", "Healthy version"],
+  ["difference", "Difference"],
+];
+---
+
+<div class="thesis" data-view="scan">
+  <div class="about">
+    <p class="status">{thesis.status}</p>
+    <h3>{thesis.title}</h3>
+    <p class="summary">{thesis.summary}</p>
+    <p class="tools">{thesis.tools.join(", ")}</p>
+  </div>
+  <div class="viewer">
+    <svg viewBox="0 0 300 340" aria-hidden="true">
+      <g class="tissue">
+        <ellipse cx="150" cy="170" rx="126" ry="152" fill="none" stroke="var(--rim)" stroke-width="7"></ellipse>
+        <ellipse cx="150" cy="170" rx="92" ry="116" fill="var(--fold)"></ellipse>
+        {folds.map((f) => <circle cx={f.x} cy={f.y} r="15" fill="var(--fold)" stroke="var(--ink)" stroke-width="2.5"></circle>)}
+        <ellipse cx="150" cy="170" rx="82" ry="106" fill="var(--fold)"></ellipse>
+        <path d="M142 84c-38 4-62 40-62 86s24 82 62 86c-10-30-12-56-12-86s2-56 12-86zM158 84c38 4 62 40 62 86s-24 82-62 86c10-30 12-56 12-86s-2-56-12-86z" fill="var(--matter)"></path>
+        <path d="M150 44v84M150 214v82" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"></path>
+        <path d="M146 168c-4-22-14-36-26-40 0 20 8 38 26 40zM154 168c4-22 14-36 26-40 0 20-8 38-26 40zM146 176c-12 4-20 18-20 34 12-4 20-16 20-34zM154 176c12 4 20 18 20 34-12-4-20-16-20-34z" fill="var(--ink)"></path>
+      </g>
+      <path class="anomaly" d="M196 108c14-10 32-4 36 12s-6 30-20 32-28-6-28-20c0-10 4-18 12-24z"></path>
+    </svg>
+    <div class="views" role="group" aria-label="Steps of the method">
+      {views.map(([id, label], i) => <button class="chip" type="button" data-show={id} aria-pressed={i === 0 ? "true" : "false"}>{label}</button>)}
+    </div>
+    <p role="status">A new scan. Something in it is unusual.</p>
+    <p class="small">A simplified drawing, not a real scan.</p>
+  </div>
+</div>
+
+<style>
+  .thesis {
+    --bg: var(--orange-bg);
+    --fg: var(--text);
+    --head: var(--orange-head);
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    margin-top: clamp(24px, 3vw, 48px);
+    background: var(--bg);
+    color: var(--fg);
+  }
+  .about { align-self: center; padding: clamp(22px, 4vw, 64px); }
+  .status { width: fit-content; padding: 0.3rem 0.9rem; border-radius: 99px; background: var(--fg); color: var(--bg); font-weight: 700; }
+  h3 { margin-top: 1.25rem; font-size: clamp(1.7rem, 3.7vw, 3.7rem); letter-spacing: -0.03em; }
+  .summary { max-width: 36rem; margin-top: 1.25rem; font-size: clamp(1.1rem, 1.5vw, 1.35rem); line-height: 1.45; }
+  .tools { max-width: 36rem; margin-top: 1.25rem; font-size: 0.95rem; font-weight: 700; }
+
+  .viewer { --bg: var(--plain); --fg: var(--text); padding: clamp(22px, 3vw, 44px); background: var(--plain); color: var(--text); text-align: center; }
+  svg { --rim: oklch(from var(--indigo) 0.58 0.13 h); --fold: oklch(from var(--indigo) 0.72 0.13 h); --matter: oklch(from var(--indigo) 0.86 0.07 h); display: block; width: min(100%, 330px); margin: 0 auto 1.25rem; }
+  .tissue { transition: opacity 0.4s; }
+  .anomaly { fill: oklch(from var(--indigo) 0.96 0.02 h); transition: opacity 0.4s, fill 0.4s; }
+  [data-view="healthy"] .anomaly { opacity: 0; }
+  [data-view="difference"] .tissue { opacity: 0.16; }
+  [data-view="difference"] .anomaly { fill: light-dark(var(--orange), var(--lemon)); }
+  .views { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  [role="status"] { min-height: 3.2em; margin-top: 1rem; font-weight: 700; text-wrap: balance; }
+
+  @media (max-width: 860px) { .thesis { grid-template-columns: minmax(0, 1fr); } }
+</style>
+
+<script>
+  const captions: Record<string, string> = {
+    scan: "A new scan. Something in it is unusual.",
+    healthy: "The model rebuilds the scan as a healthy brain, the only kind it knows.",
+    difference: "Compare the two, and the unusual spot stands out.",
+  };
+  const root = document.querySelector<HTMLElement>(".thesis")!;
+  const buttons = [...root.querySelectorAll<HTMLButtonElement>("[data-show]")];
+  buttons.forEach((button) =>
+    button.addEventListener("click", () => {
+      const view = button.dataset.show!;
+      root.dataset.view = view;
+      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+      root.querySelector('[role="status"]')!.textContent = captions[view];
+    }),
+  );
+</script>

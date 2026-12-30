@@ -1,0 +1,79 @@
+---
+import type { Project } from "../data/projects";
+
+interface Props {
+  project: Project;
+  color: "indigo" | "lemon" | "pink";
+}
+const { project, color } = Astro.props;
+---
+
+<article class={color}>
+  <div class="text">
+    <h3>{project.name}</h3>
+    <p class="summary">{project.summary}</p>
+    <ul>{project.points.map((point) => <li>{point}</li>)}</ul>
+    <dl>
+      {project.stats?.map((stat) => (
+        <div>
+          <dt>{stat.label}</dt>
+          <dd>{stat.value}</dd>
+        </div>
+      ))}
+    </dl>
+    <p class="tools">{project.tools.join(", ")}</p>
+    {project.links && (
+      <p class="links">{project.links.map((link) => <a class="button" href={link.url} aria-label={`${link.label}: ${project.name}`}>{link.label}</a>)}</p>
+    )}
+  </div>
+  <div class="demo"><slot /></div>
+</article>
+
+<style>
+  article {
+    --fg: var(--text);
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: clamp(32px, 6vw, 100px);
+    align-items: center;
+    padding: clamp(48px, 5vw, 80px) var(--gutter) 110px;
+    border-radius: 48px 48px 0 0;
+    background: var(--bg);
+    color: var(--fg);
+  }
+  .indigo { --bg: var(--indigo-bg); --fg: var(--white); --head: var(--indigo-head); }
+  .lemon { --bg: var(--lemon-bg); --head: var(--lemon-head); }
+  .pink { --bg: var(--pink-bg); --head: var(--pink-head); }
+  h3 { font-size: clamp(2.3rem, 5vw, 5rem); letter-spacing: -0.03em; }
+  .summary { max-width: 38rem; margin-top: 1.25rem; font-size: clamp(1.1rem, 1.5vw, 1.35rem); line-height: 1.45; }
+  ul { max-width: 38rem; margin-top: 1rem; }
+  li { padding-left: 1.4rem; margin-top: 0.4rem; position: relative; }
+  li::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 0.6em; height: 0.6em; border-radius: 50%; background: currentColor; }
+  dl { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; margin-top: 1.5rem; }
+  dl div { display: flex; flex-direction: column-reverse; justify-content: flex-end; max-width: 13rem; }
+  dd { font: 900 clamp(2.2rem, 4vw, 3.8rem) / 1 var(--display); letter-spacing: -0.03em; }
+  dt { font-size: 0.95rem; font-weight: 600; line-height: 1.35; }
+  .tools { max-width: 38rem; margin-top: 1.25rem; font-weight: 700; font-size: 0.95rem; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 1.5rem; }
+
+  /* Panels slide over each other. One taller than the screen locks only once its end is in view.
+     --h is its height, set by the script below; without it the panels simply scroll. */
+  article { position: sticky; top: min(0px, 100svh - var(--h)); }
+  @media (min-width: 1000px) and (min-height: 760px) {
+    article { min-height: 100svh; }
+  }
+  @media (max-width: 999px) {
+    article { grid-template-columns: minmax(0, 1fr); border-radius: 36px 36px 0 0; }
+    .demo { max-width: 540px; }
+  }
+</style>
+
+<script>
+  const sizes = new ResizeObserver((entries) => {
+    for (const { target } of entries) {
+      const panel = target as HTMLElement;
+      panel.style.setProperty("--h", `${panel.offsetHeight}px`);
+    }
+  });
+  document.querySelectorAll(".stack > article").forEach((panel) => sizes.observe(panel));
+</script>

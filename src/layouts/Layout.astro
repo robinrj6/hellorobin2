@@ -1,49 +1,67 @@
 ---
-import background from "../../public/images/background.svg";
-import ScrollDownCue from "../components/ScrollDownCue.astro";
+import "@fontsource-variable/anybody/standard.css";
+import "@fontsource-variable/figtree";
+import "../styles/global.css";
+import { github, linkedin } from "../data/site";
+
+const title = "Robin Jose Raju, full-stack and AI engineer";
+const description =
+  "Robin Jose Raju is a full-stack and AI engineer who uses AI to build and ship faster, and an M.Sc. Artificial Intelligence student at FAU Erlangen-Nürnberg.";
+const page = new URL(Astro.url.pathname, Astro.site);
+const image = new URL("/og.png", Astro.site);
+const imageAlt = "An illustrated robin standing on the name Robin Jose Raju, next to the words: I teach computers to draw, and build apps around them.";
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Robin Jose Raju",
+  jobTitle: "AI and full-stack engineer",
+  url: Astro.site,
+  image,
+  sameAs: [github, linkedin],
+};
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <link rel="icon" type="image/svg+xml" href="/images/robin.png" />
-    <meta name="generator" content={Astro.generator} />
-    <title>Robin's World</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#ff8cc6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#3b0b26" media="(prefers-color-scheme: dark)" />
+    <script is:inline>
+      // Runs before the first paint, so a saved choice never flashes the other theme.
+      try {
+        const saved = localStorage.getItem("theme");
+        if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
+      } catch {}
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="canonical" href={page} />
+    <meta name="author" content="Robin Jose Raju" />
+    <meta name="color-scheme" content="light dark" />
+    <meta property="og:site_name" content="Robin Jose Raju" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={page} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
   </head>
   <body>
-      <img id="background" src={background.src} alt="" fetchpriority="high" />
-      <slot />
-      <ScrollDownCue />
+    <a class="skip" href="#main">Skip to content</a>
+    <slot />
   </body>
 </html>
-
-<style>
-  html,
-  body {
-    margin: 0;
-    width: 100%;
-    height: 100%;
-  }
-
-  body {
-    padding-top: 5.5rem;
-  }
-
-  @media (max-width: 700px) {
-    body {
-      padding-top: 6rem;
-    }
-  }
-  #background {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -1;
-    filter: blur(100px);
-  }
-  
-</style>
