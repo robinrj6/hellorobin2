@@ -1,49 +1,12 @@
 ---
-import Bird from "./Bird.astro";
-import { jobs, studies } from "../data/career";
+import { jobs } from "../data/career";
 
-const month = (date: string) => {
-  const [y, m] = date.split("-").map(Number);
-  return y * 12 + m - 1;
-};
-const now = new Date();
-const start = month("2017-08");
-const end = now.getFullYear() * 12 + now.getMonth();
-const span = end - start + 1;
-
-const lane = (from: string, to: string | null) => {
-  const a = month(from);
-  const b = to ? month(to) : end;
-  return { a, b, style: `left:${((a - start) / span) * 100}%;width:${((b - a + 1) / span) * 100}%` };
-};
-const lanes = [
-  { name: "Work", items: jobs.map((j) => ({ label: j.company, text: `${j.role} at ${j.company}`, ...lane(j.from, j.to) })) },
-  { name: "Study", items: studies.map((s) => ({ label: s.short, text: `${s.degree} ${s.subject} at ${s.school}`, ...lane(s.from, s.to) })) },
-];
-const initial = month("2025-03");
 const format = (date: string) =>
   new Date(`${date}-15`).toLocaleDateString("en-GB", { month: "long", year: "numeric" });
 ---
 
 <section id="work">
   <h2>Work</h2>
-
-  <div class="line">
-    <p class="when" role="status"><strong>March 2025</strong> <span></span></p>
-    <div class="track">
-      <div class="marker" style={`left:${((initial - start + 0.5) / span) * 100}%`}><Bird /></div>
-      <label class="sr-only" for="when">Move through time</label>
-      <input id="when" type="range" min={start} max={end} value={initial} />
-      {lanes.map((l) => (
-        <div class={`lane ${l.name.toLowerCase()}`}>
-          {l.items.map((item) => (
-            <span style={item.style} data-from={item.a} data-to={item.b} data-text={item.text}>{item.label}</span>
-          ))}
-        </div>
-      ))}
-      <p class="ends"><span>2017</span><span>Drag the robin through time</span><span>Today</span></p>
-    </div>
-  </div>
 
   {jobs.map((job) => (
     <article>
@@ -62,21 +25,6 @@ const format = (date: string) =>
 
 <style>
   section { --bg: var(--lemon-bg); --head: var(--lemon-head); }
-  .line { margin-top: clamp(40px, 5vw, 80px); }
-  .when { min-height: 9.5rem; font-size: clamp(1.1rem, 2vw, 1.6rem); line-height: 1.35; }
-  .when strong { display: block; margin-bottom: 0.4rem; font: 900 clamp(2rem, 5vw, 4.5rem) / 1 var(--display); letter-spacing: -0.03em; }
-  .when span { white-space: pre-line; }
-  .track { position: relative; padding-top: 110px; }
-  .marker { position: absolute; top: 0; width: 120px; translate: -56% 0; pointer-events: none; z-index: 2; }
-  input { position: absolute; z-index: 3; top: 0; left: -10px; width: calc(100% + 20px); height: 100%; margin: 0; opacity: 0; cursor: grab; touch-action: pan-y; }
-  .track:has(input:focus-visible) { outline: 3px solid var(--fg); outline-offset: 6px; }
-  .lane { position: relative; height: 56px; }
-  .lane.study { margin-top: 6px; }
-  .lane span { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; padding: 0 clamp(5px, 1.2vw, 20px); overflow: hidden; white-space: nowrap; background: color-mix(in oklab, var(--fg) 16%, var(--bg)); font: 800 clamp(0.72rem, 1.6vw, 1.3rem) / 1 var(--display); transition: background-color 0.2s, color 0.2s; }
-  .work .on { background: var(--orange); color: var(--ink); }
-  .study .on { background: var(--indigo); color: var(--white); }
-  .ends { display: flex; justify-content: space-between; margin-top: 0.6rem; font-weight: 700; font-size: 0.95rem; }
-
   article { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1.5rem clamp(32px, 6vw, 100px); margin-top: clamp(56px, 8vw, 120px); }
   h3 { font-size: clamp(3rem, 8vw, 8rem); letter-spacing: -0.04em; font-stretch: 80%; }
   .role { margin: 0.9rem 0 0.25rem; font-size: clamp(1.2rem, 1.8vw, 1.6rem); font-weight: 800; line-height: 1.25; }
@@ -84,36 +32,5 @@ const format = (date: string) =>
   .tools { font-weight: 800; }
   @media (max-width: 800px) {
     article { grid-template-columns: minmax(0, 1fr); }
-    .marker { width: 96px; }
-    .track { padding-top: 88px; }
-    .lane { height: 46px; }
-    .lane span { font-stretch: 75%; }
   }
 </style>
-
-<script>
-  const slider = document.querySelector<HTMLInputElement>("#when")!;
-  const marker = document.querySelector<HTMLElement>(".marker")!;
-  const spans = [...document.querySelectorAll<HTMLElement>(".lane span")];
-  const when = document.querySelector<HTMLElement>(".when")!;
-  const min = Number(slider.min);
-  const total = Number(slider.max) - min + 1;
-  const update = () => {
-    const value = Number(slider.value);
-    const active = spans.filter((s) => {
-      const on = value >= Number(s.dataset.from) && value <= Number(s.dataset.to);
-      s.classList.toggle("on", on);
-      return on;
-    });
-    marker.style.left = `${((value - min + 0.5) / total) * 100}%`;
-    const date = new Date(Math.floor(value / 12), value % 12, 15);
-    const label = date.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
-    when.querySelector("strong")!.textContent = label;
-    when.querySelector("span")!.textContent = active.length
-      ? active.map((s) => s.dataset.text).join("\n")
-      : "Between Capgemini and the master's in Erlangen";
-    slider.setAttribute("aria-valuetext", label);
-  };
-  slider.addEventListener("input", update);
-  update();
-</script>
