@@ -5,22 +5,22 @@ interface Props {
 ---
 
 <svg class:list={["bird", Astro.props.class]} viewBox="0 0 420 380" aria-hidden="true">
-  <path d="M118 232 6 306l30 24 118-52z" fill="#0d1433"></path>
+  <path d="M118 232 6 306l30 24 118-52z" fill="var(--ink, #0d1433)"></path>
   <path d="M118 232 22 318l14 12 118-52z" fill="var(--body, #26306b)"></path>
   <g stroke="var(--legs, #0d1433)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none">
     <path d="M196 312v52m-26 8 26-8 30 8M246 306v58m-26 8 26-8 30 8"></path>
   </g>
   <path d="M88 214C78 104 150 30 238 30c74 0 112 54 108 128-4 92-62 162-150 162-68 0-102-46-108-106z" fill="var(--body, #26306b)"></path>
-  <path d="M212 104c22-46 72-60 106-28 20 20 30 48 28 82-4 80-48 144-116 158-46-44-58-138-18-212z" fill="#ff6a2b"></path>
-  <path d="M230 316c46-10 80-42 100-88-34 26-84 34-118 24 2 26 8 48 18 64z" fill="#fff"></path>
+  <path d="M212 104c22-46 72-60 106-28 20 20 30 48 28 82-4 80-48 144-116 158-46-44-58-138-18-212z" fill="var(--orange, #ff6a2b)"></path>
+  <path d="M230 316c46-10 80-42 100-88-34 26-84 34-118 24 2 26 8 48 18 64z" fill="var(--white, #fff)"></path>
   <path d="M100 178c40-40 112-26 138 26-8 60-66 84-124 58-16-24-20-56-14-84z" fill="var(--wing, #5468ff)"></path>
-  <path d="M112 258c44 22 104 10 122-40M108 230c34 14 74 6 92-24" stroke="#0d1433" stroke-width="7" stroke-linecap="round" fill="none"></path>
+  <path d="M112 258c44 22 104 10 122-40M108 230c34 14 74 6 92-24" stroke="var(--ink, #0d1433)" stroke-width="7" stroke-linecap="round" fill="none"></path>
   <path d="m336 104 74 26-70 22c4-16 4-32-4-48z" fill="var(--beak, #0d1433)"></path>
   <g class="eye">
-    <circle cx="286" cy="112" r="25" fill="#fff"></circle>
+    <circle cx="286" cy="112" r="25" fill="var(--white, #fff)"></circle>
     <g class="pupil">
-      <circle cx="286" cy="112" r="14" fill="#0d1433"></circle>
-      <circle cx="291" cy="106" r="4.5" fill="#fff"></circle>
+      <circle cx="286" cy="112" r="14" fill="var(--ink, #0d1433)"></circle>
+      <circle cx="291" cy="106" r="4.5" fill="var(--white, #fff)"></circle>
     </g>
   </g>
 </svg>

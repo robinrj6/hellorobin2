@@ -1,31 +1,42 @@
 :root {
   color-scheme: light dark;
 
-  /* Fixed colours. Text on lemon, pink and orange is always ink. */
+  /* Five anchors. Every other colour is a shade of one of them and keeps its hue.
+     Text on lemon, pink and orange is always ink. */
   --lemon: #ffe14d;
   --pink: #ff8cc6;
   --orange: #ff6a2b;
   --indigo: #3a22f2;
-  --ink: #0d1433;
   --white: #fff;
+  --ink: oklch(from var(--indigo) 0.205 0.062 h);
+  --indigo-bright: oklch(from var(--indigo) 0.591 0.2 h);
+  --indigo-soft: oklch(from var(--indigo) 0.76 0.12 h);
 
   /* Section grounds and their headings: full colour by day, deep tints with glowing headings by night. */
-  --plain: light-dark(#fff, #0b1026);
-  --orange-bg: light-dark(var(--orange), #45130a);
-  --lemon-bg: light-dark(var(--lemon), #3b2200);
-  --pink-bg: light-dark(var(--pink), #3a0c29);
-  --indigo-bg: light-dark(var(--indigo), #1a1170);
-  --text: light-dark(var(--ink), #f3f4ff);
+  --plain: light-dark(#fff, oklch(from var(--indigo) 0.182 0.046 h));
+  --orange-bg: light-dark(var(--orange), oklch(from var(--orange) 0.269 0.079 h));
+  /* Dark yellow turns olive, so lemon grounds become a brown shade of the orange at night. */
+  --lemon-bg: light-dark(var(--lemon), oklch(from var(--orange) 0.29 0.055 h));
+  --pink-bg: light-dark(var(--pink), oklch(from var(--pink) 0.247 0.081 h));
+  --indigo-bg: light-dark(var(--indigo), oklch(from var(--indigo) 0.278 0.151 h));
+  --text: light-dark(var(--ink), oklch(from var(--indigo) 0.97 0.012 h));
   --plain-head: light-dark(var(--indigo), var(--pink));
   --orange-head: light-dark(var(--ink), var(--orange));
   --lemon-head: light-dark(var(--ink), var(--lemon));
   --pink-head: light-dark(var(--ink), var(--pink));
-  --indigo-head: light-dark(var(--white), #b3a8ff);
-  --sun: light-dark(var(--lemon), #118AB2);
+  --indigo-head: light-dark(var(--white), var(--indigo-soft));
+  --sun: light-dark(var(--lemon), #118ab2);
+
+  /* Shadows take the hue of the ground they fall on. */
+  --plain-shade: light-dark(oklch(from var(--indigo) 0.3 0.08 h / 0.35), oklch(from var(--indigo) 0.08 0.03 h / 0.7));
+  --orange-shade: light-dark(oklch(from var(--orange) 0.3 0.09 h / 0.5), oklch(from var(--orange) 0.1 0.03 h / 0.7));
+  --lemon-shade: light-dark(oklch(from var(--lemon) 0.35 0.07 h / 0.5), oklch(from var(--orange) 0.1 0.03 h / 0.7));
+  --pink-shade: light-dark(oklch(from var(--pink) 0.3 0.1 h / 0.45), oklch(from var(--pink) 0.1 0.03 h / 0.7));
+  --indigo-shade: light-dark(oklch(from var(--indigo) 0.18 0.1 h / 0.6), oklch(from var(--indigo) 0.1 0.05 h / 0.7));
 
   /* The robin: brighter at night so it stands out */
-  --body: light-dark(#26306b, #9aa6ff);
-  --wing: light-dark(#5468ff, var(--indigo));
+  --body: light-dark(oklch(from var(--indigo) 0.336 0.103 h), var(--indigo-soft));
+  --wing: light-dark(var(--indigo-bright), var(--indigo));
   --beak: light-dark(var(--ink), var(--lemon));
   --legs: light-dark(var(--ink), var(--orange));
 
@@ -43,6 +54,7 @@ body {
   color: var(--text);
   font: 500 1.0625rem/1.55 "Figtree Variable", system-ui, sans-serif;
   overflow-x: clip;
+  hanging-punctuation: first last;
 }
 
 h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
@@ -50,6 +62,17 @@ ul, ol { list-style: none; }
 a { color: inherit; }
 button, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
+button, .button { white-space: nowrap; }
+code, kbd, pre, samp { font-family: ui-monospace, Menlo, Consolas, monospace; font-variant-numeric: slashed-zero; }
+::selection { background: var(--lemon); color: var(--ink); }
+
+/* Quote marks hang in the margin, also where hanging-punctuation is missing. */
+@supports not (hanging-punctuation: first) {
+  blockquote { text-indent: -0.45em; }
+}
+
+/* Small print is never lighter than this. */
+small, .small { font-size: 0.95rem; font-weight: 600; }
 
 h2, h3 {
   font-family: var(--display);
@@ -76,7 +99,8 @@ h2 { font-size: clamp(3.1rem, 11.5vw, 11rem); font-stretch: 118%; letter-spacing
 
 section { padding: clamp(80px, 10vw, 160px) var(--gutter); }
 
-:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+/* The section's text colour, so the ring shows even around filled buttons. */
+:focus-visible { outline: 3px solid var(--fg, var(--text)); outline-offset: 4px; }
 
 .button {
   display: inline-flex;
@@ -91,6 +115,11 @@ section { padding: clamp(80px, 10vw, 160px) var(--gutter); }
   text-decoration: none;
   transition: transform 0.2s, background-color 0.2s, color 0.2s;
 }
+/* Filter and view buttons */
+.chip { min-height: 44px; padding: 0 1.1rem; border: 0; border-radius: 999px; background: color-mix(in oklab, var(--fg) 12%, var(--bg)); font-weight: 700; }
+.chip:hover { background: color-mix(in oklab, var(--fg) 24%, var(--bg)); }
+.chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+
 .button:hover { transform: translateY(-3px) rotate(-1.5deg); }
 
 .sr-only, .skip:not(:focus) {

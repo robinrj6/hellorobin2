@@ -9,8 +9,8 @@
 </div>
 
 <style>
-  canvas { display: block; width: 100%; max-height: 56vh; aspect-ratio: 1; object-fit: contain; object-position: left; image-rendering: pixelated; }
-  .denoise { max-width: min(100%, 56vh); }
+  canvas { display: block; width: 100%; max-height: 56svh; aspect-ratio: 1; object-fit: contain; object-position: left; image-rendering: pixelated; }
+  .denoise { max-width: min(100%, 56svh); }
   label { display: block; margin-top: 1rem; font: 800 1.4rem/1.2 var(--display); }
   input {
     appearance: none;
@@ -39,7 +39,7 @@
 
   const picture = new Image();
   picture.onload = () => {
-    ctx.fillStyle = "#ffe14d";
+    ctx.fillStyle = getComputedStyle(canvas).getPropertyValue("--lemon");
     ctx.fillRect(0, 0, size, size);
     ctx.drawImage(picture, 8, 16, 160, 145);
     const clean = ctx.getImageData(0, 0, size, size).data;

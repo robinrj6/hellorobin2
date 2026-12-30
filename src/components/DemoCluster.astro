@@ -17,11 +17,11 @@ const nodes = Array.from({ length: 6 }, (_, i) => {
   </div>
   <p class="hint">Click a node to take it offline</p>
   <p role="status">6 of 6 nodes online, holding 12 backups.</p>
-  <p class="note">A toy model, not the real software.</p>
+  <p class="small">A toy model, not the real software.</p>
 </div>
 
 <style>
-  .cluster { max-width: min(100%, 60vh); }
+  .cluster { max-width: min(100%, 60svh); }
   .ring { position: relative; aspect-ratio: 1; }
   svg { position: absolute; inset: 0; width: 100%; height: 100%; }
   line { stroke: var(--fg); stroke-width: 1.2; stroke-dasharray: 3 2; animation: flow 1s linear infinite; }
@@ -31,9 +31,8 @@ const nodes = Array.from({ length: 6 }, (_, i) => {
   .hub { left: 50%; top: 50%; width: 28%; background: var(--fg); color: var(--bg); font-size: clamp(0.8rem, 1.4vw, 1.15rem); }
   button { width: 21%; border: 0; background: var(--orange); color: var(--ink); font-size: clamp(1.8rem, 3.4vw, 3rem); transition: transform 0.2s, background-color 0.2s; }
   button:hover { transform: scale(1.1); }
-  button[aria-pressed="false"] { background: none; box-shadow: inset 0 0 0 4px var(--fg); transform: scale(0.8); }
+  button[aria-pressed="false"] { background: var(--bg); box-shadow: inset 0 0 0 4px var(--fg); color: var(--fg); font-size: clamp(1rem, 1.6vw, 1.4rem); transform: scale(0.8); }
   .hint { margin-top: 0.75rem; font: 800 1.4rem/1.2 var(--display); }
-  .note { font-size: 0.95rem; }
 </style>
 
 <script>
@@ -50,11 +49,11 @@ const nodes = Array.from({ length: 6 }, (_, i) => {
         const at = online.indexOf(b);
         lines[i].classList.toggle("off", at < 0);
         // Share 12 backups between the nodes that are left.
-        b.textContent = at < 0 ? "" : String(Math.floor(12 / online.length) + (at < 12 % online.length ? 1 : 0));
+        b.textContent = at < 0 ? "Off" : String(Math.floor(12 / online.length) + (at < 12 % online.length ? 1 : 0));
       });
       status.textContent = online.length
         ? `${online.length} of 6 nodes online, holding 12 backups.`
-        : "Everything is offline. Time to call the admin.";
+        : "Urgent: every node is offline, so no backup can be restored. Bring one back now.";
     }),
   );
 </script>

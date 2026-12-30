@@ -8,19 +8,19 @@ import { studies, certificates, languages } from "../data/career";
   <div class="books">
     {studies.map((study, i) => (
       <article>
-        <div class="cover" aria-hidden="true" style={`background:${i === 0 ? "#ff8cc6" : "#ffe14d"}`}>
+        <div class="cover" aria-hidden="true" style={`background:${i === 0 ? "var(--pink)" : "var(--lemon)"}`}>
           <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid meet">
             {i === 0 ? (
               <>
-                {[70, 150, 230].flatMap((y) => [90, 190, 290, 370].map((z) => <line x1="70" y1={y + 50} x2="230" y2={z - 30} stroke="#0d1433" stroke-width="4" />))}
-                {[70, 150, 230].map((y) => <circle cx="70" cy={y + 50} r="26" fill="#ffe14d" />)}
-                {[90, 190, 290, 370].map((z) => <circle cx="230" cy={z - 30} r="26" fill="#fff" />)}
+                {[70, 150, 230].flatMap((y) => [90, 190, 290, 370].map((z) => <line x1="70" y1={y + 50} x2="230" y2={z - 30} stroke="var(--ink)" stroke-width="4" />))}
+                {[70, 150, 230].map((y) => <circle cx="70" cy={y + 50} r="26" fill="var(--lemon)" />)}
+                {[90, 190, 290, 370].map((z) => <circle cx="230" cy={z - 30} r="26" fill="var(--white)" />)}
               </>
             ) : (
               <>
-                <path d="M150 70 80 170M150 70l70 100M80 170l-35 100M80 170l35 100M220 170l-35 100M220 170l35 100" stroke="#0d1433" stroke-width="6" />
-                {[[150, 70], [80, 170], [220, 170]].map(([x, y]) => <rect x={x - 28} y={y - 28} width="56" height="56" fill="#ff6a2b" />)}
-                {[45, 115, 185, 255].map((x) => <rect x={x - 24} y="250" width="48" height="48" fill="#3a22f2" />)}
+                <path d="M150 70 80 170M150 70l70 100M80 170l-35 100M80 170l35 100M220 170l-35 100M220 170l35 100" stroke="var(--ink)" stroke-width="6" />
+                {[[150, 70], [80, 170], [220, 170]].map(([x, y]) => <rect x={x - 28} y={y - 28} width="56" height="56" fill="var(--orange)" />)}
+                {[45, 115, 185, 255].map((x) => <rect x={x - 24} y="250" width="48" height="48" fill="var(--indigo)" />)}
               </>
             )}
           </svg>
@@ -60,7 +60,7 @@ import { studies, certificates, languages } from "../data/career";
   .pages h3 { font-size: clamp(1.4rem, 2.1vw, 2.2rem); line-height: 1.02; }
   .school { margin: 0.9rem 0 0.2rem; font-weight: 800; line-height: 1.3; }
   .pages ul { margin-top: 1.25rem; }
-  .pages li { padding: 0.5rem 0; border-top: 2px solid var(--fg); line-height: 1.3; }
+  .pages li { padding: 0.3rem 0; line-height: 1.3; }
   .extra { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem clamp(24px, 3vw, 48px); margin-top: clamp(40px, 5vw, 72px); }
   .extra h3 { margin-bottom: 1rem; font-size: clamp(1.5rem, 2.4vw, 2.4rem); }
   .extra li { font-size: 1.2rem; }

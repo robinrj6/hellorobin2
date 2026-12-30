@@ -14,7 +14,7 @@ const ranks = scores.map((score, i) => scores.filter((s, j) => s > score || (s =
 </div>
 
 <style>
-  .bars { display: flex; align-items: flex-end; gap: 1%; height: min(48vh, 420px); border-bottom: 6px solid var(--fg); }
+  .bars { display: flex; align-items: flex-end; gap: 1%; height: min(48svh, 420px); }
   i { flex: 1; border-radius: 99px 99px 0 0; background: color-mix(in srgb, var(--fg) 24%, transparent); transition: background-color 0.2s; }
   i.on { background: light-dark(var(--indigo), var(--pink)); }
   label { display: block; margin-top: 1.25rem; font: 800 1.4rem/1.2 var(--display); }

@@ -52,7 +52,7 @@ const { project, color } = Astro.props;
   dl { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; margin-top: 1.5rem; }
   dl div { display: flex; flex-direction: column-reverse; justify-content: flex-end; max-width: 13rem; }
   dd { font: 900 clamp(2.2rem, 4vw, 3.8rem) / 1 var(--display); letter-spacing: -0.03em; }
-  dt { font-size: 0.95rem; line-height: 1.35; }
+  dt { font-size: 0.95rem; font-weight: 600; line-height: 1.35; }
   .tools { max-width: 38rem; margin-top: 1.25rem; font-weight: 700; font-size: 0.95rem; }
   .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 1.5rem; }
 
@@ -60,7 +60,7 @@ const { project, color } = Astro.props;
      --h is its height, set by the script below; without it the panels simply scroll. */
   article { position: sticky; top: min(0px, 100svh - var(--h)); }
   @media (min-width: 1000px) and (min-height: 760px) {
-    article { min-height: 100vh; }
+    article { min-height: 100svh; }
   }
   @media (max-width: 999px) {
     article { grid-template-columns: minmax(0, 1fr); border-radius: 36px 36px 0 0; }

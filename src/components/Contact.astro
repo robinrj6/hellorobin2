@@ -37,7 +37,7 @@ import { email, github, linkedin } from "../data/site";
       await navigator.clipboard.writeText(copy.dataset.email!);
       copy.textContent = "Copied";
     } catch {
-      copy.textContent = "Couldn't copy, use the link above";
+      copy.textContent = "Copy failed";
     }
     setTimeout(() => (copy.textContent = "Copy email address"), 2500);
   });

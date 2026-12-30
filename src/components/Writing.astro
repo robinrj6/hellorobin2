@@ -24,8 +24,9 @@ import { paper, articles } from "../data/writing";
   .paper strong { display: block; margin-top: 0.8rem; font: 900 clamp(1.5rem, 3.7vw, 3.7rem) / 1.03 var(--display); letter-spacing: -0.025em; text-wrap: balance; }
   .keep { white-space: nowrap; }
   h3 { margin: clamp(40px, 5vw, 72px) 0 1rem; font-size: clamp(1.4rem, 2.2vw, 2.2rem); }
-  li a { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 2rem; padding: 1rem 0; border-top: 3px solid var(--fg); transition: padding 0.25s; }
-  li a:hover { padding-left: 1.5rem; }
+  li a { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 2rem; margin-inline: -14px; padding: 0.8rem 14px; border-radius: 16px; }
+  /* The highlight runs past the text on both sides. */
+  li a:hover, li a:focus-visible { background: color-mix(in oklab, var(--fg) 12%, var(--bg)); }
   li a:hover strong { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
   li strong { font-size: clamp(1.15rem, 1.9vw, 1.7rem); line-height: 1.25; }
 </style>

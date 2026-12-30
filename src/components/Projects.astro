@@ -16,9 +16,9 @@ import { featured, projects, categoryLabels } from "../data/projects";
 
   <section class="more">
     <div class="filters" role="group" aria-label="Filter projects">
-      <button type="button" data-category="all" aria-pressed="true">All</button>
+      <button class="chip" type="button" data-category="all" aria-pressed="true">All</button>
       {Object.entries(categoryLabels).map(([id, label]) => (
-        <button type="button" data-category={id} aria-pressed="false">{label}</button>
+        <button class="chip" type="button" data-category={id} aria-pressed="false">{label}</button>
       ))}
     </div>
     {projects.map((project) => (
@@ -51,13 +51,9 @@ import { featured, projects, categoryLabels } from "../data/projects";
   .stack { background: linear-gradient(var(--plain) 50%, var(--pink-bg) 50%); }
   .more { --head: var(--fg); padding-block: clamp(64px, 7vw, 110px); position: relative; margin-top: -48px; border-radius: 48px 48px 0 0; }
   .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 2rem; }
-  .filters button { min-height: 44px; padding: 0 1.1rem; border: 2px solid var(--fg); border-radius: 999px; background: none; font-weight: 700; }
-  .filters button:hover { background: var(--lemon); color: var(--ink); }
-  .filters button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
 
   details { margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
   details[hidden] { display: none; }
-  details + details summary { border-top: 3px solid var(--fg); }
   details:nth-of-type(3n + 1) { --hover: var(--lemon); }
   details:nth-of-type(3n + 2) { --hover: var(--pink); }
   details:nth-of-type(3n) { --hover: var(--orange); }

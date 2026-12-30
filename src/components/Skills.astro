@@ -13,9 +13,9 @@ const filters = [["all", "All"], ["recent", "Newest"], ...Object.entries(groupLa
 
   <div class="filters" role="group" aria-label="Show skills">
     {filters.map(([id, label]) => (
-      <button type="button" data-filter={id} aria-pressed={id === "all" ? "true" : "false"}>{label}</button>
+      <button class="chip" type="button" data-filter={id} aria-pressed={id === "all" ? "true" : "false"}>{label}</button>
     ))}
-    <button type="button" class="tidy" aria-pressed="false">Tidy up</button>
+    <button type="button" class="chip tidy" aria-pressed="false">Tidy up</button>
   </div>
 
   <div class="pile">
@@ -42,16 +42,6 @@ const filters = [["all", "All"], ["recent", "Newest"], ...Object.entries(groupLa
   }
 
   .filters { display: flex; flex-wrap: wrap; gap: 8px; }
-  .filters button {
-    min-height: 44px;
-    padding: 0 1.1rem;
-    border: 2px solid var(--fg);
-    border-radius: 999px;
-    background: none;
-    font-weight: 700;
-  }
-  .filters button:hover { background: color-mix(in srgb, var(--fg) 16%, transparent); }
-  .filters button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
   .tidy { margin-left: auto; }
 
   .pile { position: relative; margin-top: 1.5rem; }
@@ -68,6 +58,7 @@ const filters = [["all", "All"], ["recent", "Newest"], ...Object.entries(groupLa
     white-space: nowrap;
   }
   li button:hover, li button[aria-pressed="true"] { box-shadow: 0 0 0 4px var(--bg), 0 0 0 8px var(--fg); }
+  li button:is(:hover, [aria-pressed="true"]):focus-visible { outline-offset: 11px; }
   li[data-group="ai"] { --c: var(--orange); }
   li[data-group="frontend"] { --c: var(--pink); }
   li[data-group="backend"] { --c: var(--lemon); }
@@ -75,7 +66,7 @@ const filters = [["all", "All"], ["recent", "Newest"], ...Object.entries(groupLa
   li[data-group="mobile"] { --c: var(--text); --t: var(--plain); }
 
   /* Set by the script once the physics is running */
-  .pile.loose { border-bottom: 6px solid var(--fg); clip-path: inset(0 -14px); }
+  .pile.loose { border-bottom: 6px solid var(--fg); clip-path: inset(0 -14px -14px); }
   .pile.loose ul { display: block; }
   .pile.loose li { position: absolute; top: 0; left: 0; will-change: transform; }
   .pile.loose li button { cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: pan-y; transition: scale 0.15s; }
@@ -90,7 +81,7 @@ const filters = [["all", "All"], ["recent", "Newest"], ...Object.entries(groupLa
     section { display: flex; flex-direction: column; }
     .pile { order: 1; }
     .tidy { margin-left: 0; }
-    .filters button { padding: 0 0.9rem; font-size: 0.95rem; }
+    .filters .chip { padding: 0 0.9rem; font-size: 0.95rem; }
     li button { font-size: 0.9rem; }
   }
 </style>
