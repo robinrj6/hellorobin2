@@ -1,6 +1,6 @@
 ---
 import Bird from "./Bird.astro";
-import { email, github, linkedin, resumes } from "../data/site";
+import { email, github, linkedin, resume } from "../data/site";
 ---
 
 <section id="contact">
@@ -13,10 +13,10 @@ import { email, github, linkedin, resumes } from "../data/site";
     <a class="button" href={github}>GitHub</a>
   </div>
   <div class="resume" id="resume">
-    <h3>Download my resume</h3>
-    <p>Pick the one that fits your role. Each is a one-page PDF.</p>
+    <h3>My resume</h3>
+    <p>One page, PDF.</p>
     <div class="actions">
-      {resumes.map((r) => <a class="button" href={r.file} download aria-label={`${r.role}: download resume, PDF`}><span aria-hidden="true">↓</span>{r.role}</a>)}
+      <a class="button" href={resume} download><span aria-hidden="true">↓</span>Download resume</a>
     </div>
   </div>
   <div class="peek"><Bird /></div>
